@@ -8,6 +8,7 @@ const [f1, f2] = phone.querySelectorAll('.finger'), key = phone.querySelector('.
 const says = $('#says'), chips = [...document.querySelectorAll('[data-play]')], pause = $('#pause'), tryIt = $('#try');
 const big = new Mac($('#big')), small = new Mac($('#small'));
 const S = { ...START };
+const touch = matchMedia('(hover: none)').matches;
 const LENS_H = 860, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -124,14 +125,48 @@ function setPaused(on) { paused = on; pause.textContent = on ? 'Play' : 'Pause';
 pause.addEventListener('click', () => { setPaused(!paused); if (paused) halt(); else { drive(false); loop(); } });
 
 /* ---- The visitor drives ---- */
-let idle;
+let idle, full = false, top0 = 0;
+// One thing to try at a time; doing it, in any order, moves on to the next.
+const GUIDE = [
+  ['open', 'Slide a finger', 'to a story, then tap to open it'],
+  ['scroll', ...(touch ? ['Drag two fingers', 'to scroll'] : ['Use your scroll wheel', 'over the phone to scroll'])],
+  ['back', 'Swipe in from the left edge', 'to go back'],
+  ['minimize', 'Swipe up on the white bar', 'to minimize the window'],
+  ['switch', 'Slide the white bar left', 'to switch apps'],
+  ['mission', 'Swipe up on the white bar and hold', 'for Mission Control'],
+];
+const done = new Set();
+function guide() {
+  const todo = GUIDE.find(([name]) => !done.has(name));
+  if (todo) label(todo[1], todo[2]); else label("That's every gesture.", 'Keep playing, or <a href="#join">join the waitlist</a>');
+}
+function did(name) { if (driving) { done.add(name); guide(); } }
 function drive(on) {
   clearTimeout(idle);
-  if (on === driving) { if (on) idle = setTimeout(() => { drive(false); loop(); }, 14000); return; }
+  // Left alone, the demo goes back to playing. Full screen ends only with Done.
+  if (on && !full) idle = setTimeout(() => { drive(false); loop(); }, 14000);
+  if (on === driving) return;
   driving = on; phone.classList.toggle('live', on); tryIt.textContent = on ? 'Done' : 'Try it with your finger';
-  if (on) { halt(); mark(''); set({ drag: 0 }); label('You have the phone.', 'Try the edges and the home bar.'); idle = setTimeout(() => { drive(false); loop(); }, 14000); }
+  if (on) { halt(); mark(''); set({ drag: 0 }); done.clear(); guide(); } else { sheet(''); if (full) fill(false); }
 }
-tryIt.addEventListener('click', () => { drive(!driving); if (!driving) loop(); });
+// On a small screen the demo fills it, so the Mac stays in view above the phone.
+function fill(on) {
+  const hero = stage.closest('.hero');
+  if (on) { top0 = scrollY; hero.style.height = `${hero.offsetHeight}px`; }
+  full = on; stage.classList.toggle('full', on); document.documentElement.classList.toggle('locked', on);
+  if (!on) { hero.style.height = ''; scrollTo({ top: top0, behavior: 'instant' }); }
+  measure();
+}
+tryIt.addEventListener('click', () => {
+  if (driving) { drive(false); loop(); return; }
+  if (matchMedia('(max-width: 760px)').matches) fill(true);
+  drive(true); typing(false); set({ ...HOME, x: 760, y: 420, note: '' });
+});
+says.addEventListener('click', (e) => { if (e.target.closest('a') && driving) drive(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && driving) { drive(false); loop(); } });
+// Control Center, and the Mac's apps: the app's own screens, closed with a tap.
+const sheetEl = phone.querySelector('.sheet');
+function sheet(name) { if (name) sheetEl.src = `shots/${name}.webp`; phone.classList.toggle('sheeted', !!name); }
 
 const ROWS = [['qwertyuiop', 0.056, 0.0986, 0.713], ['asdfghjkl', 0.102, 0.0996, 0.7746], ['zxcvbnm', 0.202, 0.0996, 0.8363]];
 function place(ch) {
@@ -149,8 +184,10 @@ let g = null; // the gesture in progress
 const at = (e) => { const b = screen.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
 phone.addEventListener('pointerdown', (e) => {
   if (e.pointerType === 'touch' && !driving) return; // a finger scrolls the page until "Try it" is on
-  e.preventDefault(); drive(true); try { phone.setPointerCapture(e.pointerId); } catch {}
+  e.preventDefault(); document.activeElement?.matches('button') && document.activeElement.blur(); // so typing reaches the demo
+  drive(true); try { phone.setPointerCapture(e.pointerId); } catch {}
   const [x, y] = at(e); fingers.set(e.pointerId, [x, y]);
+  if (phone.classList.contains('sheeted')) { sheet(''); g = null; return; }
   if (fingers.size === 2) { g = { kind: 'scroll' }; return; }
   const keys = phone.classList.contains('typing');
   const kind = keys && y > 0.6 ? 'key' : y > 0.9 || y < 0.135 ? 'button' : !keys && y > 0.845 && Math.abs(x - 0.5) < 0.2 ? 'bar' : x < 0.07 ? 'back' : x > 0.93 ? 'scroll' : 'point';
@@ -170,7 +207,7 @@ phone.addEventListener('pointermove', (e) => {
     const mx = x - g.x0, my = y - g.y0;
     g.axis ??= g.moved > 0.03 ? (Math.abs(mx) > Math.abs(my) * 2.17 ? 'x' : 'y') : undefined;
     if (g.axis === 'x') { bar.style.transform = `translateX(${mx * size.w * 0.6}px)`; if (!S.mc) set({ drag: mx * 900 }); }
-    if (g.axis === 'y') { bar.style.transform = `translateY(${Math.max(-40, my * size.h * 0.4)}px)`; if (my < -0.045) g.hold ??= setTimeout(() => { g && (g.held = true); set({ mc: true }); label('Swipe up and hold:', 'Mission Control'); }, 450); }
+    if (g.axis === 'y') { bar.style.transform = `translateY(${Math.max(-40, my * size.h * 0.4)}px)`; if (my < -0.045) g.hold ??= setTimeout(() => { g && (g.held = true); set({ mc: true, space: 0, drag: 0 }); did('mission'); }, 450); }
   }
 });
 function up(e) {
@@ -180,11 +217,11 @@ function up(e) {
   const quick = performance.now() - t < 400 && moved < 0.03;
   if (kind === 'point' && quick) click();
   if (kind === 'button') button(x0, y0);
-  if (kind === 'back' && x - x0 > 0.12) { label('Swipe from the edge:', 'back'); if (S.page === 'article' && !S.mc) set({ page: 'home', scroll: 0 }); }
+  if (kind === 'back' && x - x0 > 0.12) { if (S.page === 'article' && !S.mc) set({ page: 'home', scroll: 0 }); did('back'); }
   if (kind === 'bar') {
     const mx = x - x0, my = y - y0; let space = S.space;
-    if (!held && Math.abs(mx) > 0.11 && Math.abs(mx) > Math.abs(my) * 2.17) { space = clamp(space + (mx < 0 ? 1 : -1), 0, 2); label('Slide the home bar:', 'switch apps'); }
-    else if (!held && my < -0.041 && S.space === 0 && !S.min.includes(S.front)) { label('Swipe up on the home bar:', 'minimize'); minimize(); }
+    if (!held && Math.abs(mx) > 0.11 && Math.abs(mx) > Math.abs(my) * 2.17) { space = clamp(space + (mx < 0 ? 1 : -1), 0, 2); if (space !== S.space) did('switch'); }
+    else if (!held && my < -0.041 && S.space === 0 && !S.min.includes(S.front)) { minimize(); did('minimize'); }
     set({ drag: 0, space });
   }
 }
@@ -192,13 +229,13 @@ phone.addEventListener('pointerup', up); phone.addEventListener('pointercancel',
 phone.addEventListener('wheel', (e) => { if (driving) { e.preventDefault(); drive(true); scrollBy(e.deltaY); } }, { passive: false });
 phone.addEventListener('dragstart', (e) => e.preventDefault());
 addEventListener('keydown', (e) => { // a real keyboard types too, once the visitor is typing in the demo
-  if (!driving || !phone.classList.contains('typing') || e.metaKey || e.ctrlKey || e.altKey || document.activeElement?.matches('input,button,a,summary')) return;
-  if (/^[a-z ]$/i.test(e.key)) { e.preventDefault(); drive(true); type(e.key); } else if (e.key === 'Backspace') { drive(true); type('\b'); }
+  if (!driving || !phone.classList.contains('typing') || e.metaKey || e.ctrlKey || e.altKey || document.activeElement?.matches('input,a,summary')) return;
+  if (/^[a-z ]$/i.test(e.key)) { e.preventDefault(); drive(true); type(e.key); } else if (e.key === 'Backspace') { drive(true); type('\b'); } else if (e.key === 'Enter') { e.preventDefault(); drive(true); type('\n'); }
 });
 
 function scrollBy(d) {
   if (S.space || S.mc || S.front !== 'safari' || S.min.includes('safari')) return;
-  set({ scroll: clamp(S.scroll + d, 0, small.maxScroll(S.page)) });
+  set({ scroll: clamp(S.scroll + d, 0, small.maxScroll(S.page)) }); if (S.scroll > 150) did('scroll');
 }
 function minimize() {
   const min = [...S.min, S.front], front = ['safari', 'notes'].find((w) => !min.includes(w)) || '';
@@ -209,17 +246,23 @@ function click() {
   big.click(); small.click();
   if (S.mc) return set({ mc: false });
   const hit = small.hit(S) || '', [what, app] = hit.split(':');
-  if (hit === 'article') set({ front: 'safari', page: 'article', scroll: 0 });
+  if (hit === 'article') { set({ front: 'safari', page: 'article', scroll: 0 }); did('open'); }
   else if (hit === 'back') set({ page: 'home', scroll: 0 });
   else if (what === 'front') open(app);
   else if (what === 'dock') { if (app === 'safari' || app === 'notes') open(app); else if (app === 'music') set({ space: 1 }); else if (app === 'photos') set({ space: 2 }); }
 }
 function button(x, y) {
   const keys = phone.classList.contains('typing');
-  if (keys ? y < 0.135 && x > 0.7 : y > 0.9 && x < 0.23) { typing(!keys); if (!keys) { open('notes'); set({ x: 905, y: 400 }); label('Type away.', 'Your own keyboard works too.'); } }
+  if (keys ? y < 0.135 && x > 0.7 : y > 0.9 && x < 0.23) {
+    typing(!keys);
+    if (keys) guide(); else { open('notes'); set({ x: 905, y: 400 }); label('Type away.', touch ? 'It appears on the Mac.' : 'Your own keyboard works too.'); }
+  } else if (y < 0.135 && x > 0.7 && x < 0.84) sheet('control');
+  else if (y > 0.9 && x > 0.65 && x < 0.77) sheet('apps');
+  else if (y > 0.9 || x > 0.56) label('That button works in the app.', 'Try the picture of the Mac.');
 }
 function tapKey(x, y) {
   if (y > 0.87 && y < 0.93) { if (x > 0.27 && x < 0.76) type(' '); return; }
+  if (y > 0.87 && y < 0.93 && x >= 0.76) return type('\n');
   if (Math.abs(y - 0.8363) < 0.03 && x > 0.87) return type('\b');
   for (const [row, x0, step, ry] of ROWS) if (Math.abs(y - ry) < 0.031) { const i = Math.round((x - x0) / step); if (row[i]) type(row[i]); }
 }
@@ -229,3 +272,8 @@ new ResizeObserver(measure).observe(stage);
 measure(); setPaused(still);
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; visible = onScreen && !document.hidden; if (visible) loop(); else if (playing) halt(); }, { threshold: 0.25 }).observe(phone);
 document.addEventListener('visibilitychange', () => { visible = onScreen && !document.hidden; if (visible) loop(); else if (playing) halt(); });
+
+/* ---- Gesture clips: each plays once when it comes into view, and again on hover or tap ---- */
+const clips = [...document.querySelectorAll('.tiles video')], replay = (v) => { if (v.paused || v.ended) v.play().catch(() => {}); };
+if (!still) { const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); replay(e.target); } }), { threshold: 0.6 }); clips.forEach((v) => seen.observe(v)); }
+clips.forEach((v) => { v.addEventListener('pointerenter', () => !still && replay(v)); v.addEventListener('click', () => replay(v)); });

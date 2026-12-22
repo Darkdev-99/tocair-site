@@ -22,7 +22,7 @@
 <a class="skip" href="#join">Skip to the waitlist</a>
 <header class="bar"><div class="wrap">
   <a class="brand" href="/"><img src="icon.png" alt="" width="34" height="34">Tocair</a>
-  <nav><a href="#app">The app</a><a href="#connect">Setup</a><a href="#questions">Questions</a></nav>
+  <nav><a href="#app">Gestures</a><a href="#connect">Setup</a><a href="#questions">Questions</a></nav>
   <a class="button small-button" href="#join">Join the waitlist</a>
 </div></header>
 <main>
@@ -33,7 +33,7 @@
       <form class="waitlist">
         <label for="email">Email</label>
         <div class="field"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="button">Join the waitlist</button></div>
-        <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early</label>
+        <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early. Testing starts in January.</label>
         <p class="status" role="status"></p>
       </form>
       <p class="fine">Launching 2 February 2027 on iPhone and iPad. We only email you about testing and the launch.</p>
@@ -44,22 +44,34 @@
         <div class="screen">
           <img class="chrome" src="shots/remote.webp" width="804" height="1748" alt=""><img class="chrome keys" src="shots/keyboard.webp" width="804" height="1748" alt="">
           <div class="lens"><div id="small"></div><i class="homebar"></i></div>
-          <i class="island"></i><i class="key"></i><i class="finger"></i><i class="finger two"></i>
+          <img class="chrome sheet" alt=""><i class="island"></i><i class="key"></i><i class="finger"></i><i class="finger two"></i>
         </div>
       </div>
       <div class="controls">
+        <button id="try" class="button">Try it with your finger</button>
         <p id="says" aria-live="off"><b>Slide a finger</b> to move the pointer, tap to click</p>
         <div class="chips" role="group" aria-label="Play a gesture">
           <button data-play="point">Point and tap</button><button data-play="scroll">Scroll</button><button data-play="back">Go back</button><button data-play="minimize">Minimize</button><button data-play="type">Type</button><button data-play="switch">Switch apps</button><button data-play="mission">Mission Control</button>
           <button id="pause" aria-pressed="false">Pause</button>
         </div>
-        <button id="try" class="button">Try it with your finger</button>
         <p class="hint">Go on, drag on the phone. It works.</p>
       </div>
     </div>
   </div></section>
 
-  <section class="pair wrap" id="app">
+  <section class="wrap gestures" id="app">
+    <h2>Gestures you already know, now for your Mac</h2>
+    <div class="tiles">
+      <article><video src="shots/minimize.mp4" poster="shots/minimize.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>Minimize a window</h3><p>Swipe up on the white bar, the way you leave an app on iPhone.</p></article>
+      <article><video src="shots/switch.mp4" poster="shots/switch.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>Switch apps</h3><p>Slide the bar left or right to move between full-screen apps.</p></article>
+      <article><video src="shots/mission.mp4" poster="shots/mission.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>See everything open</h3><p>Swipe up and hold for Mission Control.</p></article>
+      <article><video src="shots/back.mp4" poster="shots/back.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>Go back</h3><p>Swipe in from the left edge. The right edge goes forward.</p></article>
+      <article><video src="shots/scroll.mp4" poster="shots/scroll.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>Scroll</h3><p>Drag two fingers, or slide one down the right edge.</p></article>
+      <article><video src="shots/point.mp4" poster="shots/point.webp" width="800" height="600" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><h3>Point and click</h3><p>Slide a finger to move the pointer. Tap to click, hold to right-click.</p></article>
+    </div>
+  </section>
+
+  <section class="pair wrap">
     <article class="panel">
       <div class="hang"><div class="device"><img src="shots/keyboard.webp" width="804" height="1748" loading="lazy" alt="Tocair on an iPhone: a note open on the Mac, above a full keyboard with Mac keys"></div></div>
       <h2>A phone keyboard with Mac keys</h2>
@@ -78,7 +90,20 @@
     <div class="device flat"><img src="shots/sideways.webp" width="1800" height="828" loading="lazy" alt="The Mac's whole screen, a photo library, filling an iPhone held sideways"></div>
   </div></section>
 
-  <section class="wrap split">
+  <section class="wrap split moments">
+    <div>
+      <h2>For when you're not at the desk</h2>
+      <dl>
+        <dt>On the sofa</dt><dd>The film is playing from the Mac. Pause it and turn it down without getting up.</dd>
+        <dt>In bed</dt><dd>Check that the export finished, then put the Mac to sleep.</dd>
+        <dt>In the kitchen</dt><dd>Scroll the recipe on the big screen from across the room.</dd>
+        <dt>Out of the house</dt><dd>Get the file you left on the desktop. This one needs the Pro plan.</dd>
+      </dl>
+    </div>
+    <div class="device pad"><img src="shots/ipad.webp" width="1100" height="1685" loading="lazy" alt="Tocair on an iPad, showing a travel page open on the Mac"></div>
+  </section>
+
+  <section class="wrap split files">
     <div>
       <h2>Every app and file on your Mac</h2>
       <p>Open an app from its icon. Browse the Mac's folders and save a file to your iPhone, or send one back. Copy on one, paste on the other.</p>
@@ -94,7 +119,7 @@
     <ol>
       <li><h3>Put Tocair on both</h3><p>The iPhone app from the App Store, and the free app on your Mac.</p></li>
       <li><h3>Scan the code</h3><p>Point your iPhone at the code on the Mac's screen. The two are now paired.</p></li>
-      <li><h3>Open it anywhere</h3><p>At home it finds your Mac by itself. With the Pro plan, it reaches it over the internet too.</p></li>
+      <li><h3>Open it anywhere</h3><p>At home it finds your Mac by itself. With the Pro plan, it also works over the internet, after a one-time sign-in to Tailscale in the app.</p></li>
     </ol>
     <div class="private"><h3>Your screen stays yours</h3><p>What you see, type and copy goes encrypted between your iPhone and your Mac. Tocair has no account of its own, no ads and no tracking. <a href="privacy.html">Read the privacy policy</a></p></div>
   </div></section>
@@ -105,6 +130,8 @@
       <details><summary>What do I need?</summary><p>An iPhone or iPad with iOS 17 or later, and a Mac with macOS 14 or later.</p></details>
       <details><summary>What will it cost?</summary><p>Tocair will be a subscription with a 3-day free trial. The Mac app is free, and so is testing before launch.</p></details>
       <details><summary>Do both need to be on the same Wi-Fi?</summary><p>No. Keep Wi-Fi switched on, and the iPhone connects straight to a Mac close by, even without a shared network.</p></details>
+      <details><summary>Can I use it away from home?</summary><p>Yes, with the Pro plan. It connects through Tailscale, a private network service with a free personal plan. You sign in to it once on the iPhone and once on the Mac, from inside Tocair.</p></details>
+      <details><summary>Why does the Mac app ask for permissions?</summary><p>Screen Recording lets your iPhone see the Mac's screen, and Accessibility lets it click and type. You turn them on yourself, and you can turn them off at any time. The Mac app is checked and notarized by Apple.</p></details>
       <details><summary>How do I test it early?</summary><p>Tick the box when you join. We'll email you an invitation as places open in January.</p></details>
     </div>
   </section>
@@ -115,7 +142,7 @@
     <form class="waitlist">
       <label for="email2">Email</label>
       <div class="field"><input id="email2" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="button">Join the waitlist</button></div>
-      <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early</label>
+      <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early. Testing starts in January.</label>
       <p class="status" role="status"></p>
     </form>
   </div></section>
@@ -126,27 +153,6 @@
   <p>Photographs, cropped, from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Sl%C3%B8verfjorden_towards_northeast,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_September.jpg">Ximonic (Simo Räsänen)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Codfish_Drying_Flake,_%C3%85_i_Lofoten_20150608_1.jpg">DXR</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; Eric Kilby, <a href="https://commons.wikimedia.org/wiki/File:East_Coastal_Cliffs_-_Iceland.jpg">1</a> and <a href="https://commons.wikimedia.org/wiki/File:Coastline_Looking_North_-_Iceland.jpg">2</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Road_at_Vi%C3%B0arei%C3%B0i_-_Faroe_Islands_(50518168417).jpg">Sanshiro KUBOTA</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; Barry Marsh, public domain.</p>
 </div></footer>
 <script type="module" src="demo/demo.js"></script>
-<script>
-// Filled in by build.py. The key is Supabase's public one: the table only accepts new rows.
-const API = "https://jbxewxzwcypyyackjxuo.supabase.co", KEY = "sb_publishable_errqneTf9-8xODn6Z7LpDQ_ClhXyPAK";
-for (const form of document.querySelectorAll(".waitlist")) form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const status = form.querySelector(".status"), button = form.querySelector("button");
-  if (!API) { status.textContent = "The waitlist isn't open yet. Please try again soon."; return; }
-  button.disabled = true; status.textContent = "";
-  try {
-    const r = await fetch(API + "/rest/v1/waitlist", {
-      method: "POST",
-      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ email: form.email.value.trim().toLowerCase(), tester: form.tester.checked,
-        source: (new URLSearchParams(location.search).get("from") || "").slice(0, 40) })
-    });
-    if (!r.ok && r.status !== 409) throw new Error(r.status); // 409: already on the list
-    form.reset();
-    status.textContent = "You're on the list. We'll email you before launch.";
-  } catch { status.textContent = "That didn't go through. Check your connection and try again."; }
-  button.disabled = false;
-});
-</script>
+<script src="waitlist.js"></script>
 </body>
 </html>

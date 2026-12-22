@@ -4,16 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tocair for Mac</title>
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Download the free Mac app that lets your iPhone see and control your Mac. For macOS 14 or later, notarized by Apple.">
+<meta property="og:title" content="Tocair for Mac">
+<meta property="og:description" content="The free Mac app your iPhone connects to.">
+<meta property="og:image" content="https://tocair.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<header class="bar"><div class="wrap"><a class="brand" href="/"><img src="icon.png" alt="" width="32" height="32">Tocair</a></div></header>
+<body data-from="mac">
+<header class="bar"><div class="wrap"><a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Tocair</a><nav><a href="/#app">Gestures</a><a href="/#connect">Setup</a><a href="/#questions">Questions</a></nav></div></header>
 <main class="wrap page">
   <h1>Tocair for Mac</h1>
   <p class="lead">The free Mac app that your iPhone connects to. Install it on the Mac you want to control.</p>
   <a class="button" href="https://github.com/Darkdev-99/tocair-site/releases/latest/download/Tocair-Mac.dmg">Download for Mac</a>
-  <p>Needs macOS 14 or later. It keeps itself up to date.</p>
+  <p>Needs macOS 14 or later. Checked and notarized by Apple, and it keeps itself up to date.</p>
+  <section class="box">
+    <h2>You also need the iPhone app</h2>
+    <p>It comes out on 2 February 2027. Testing starts in January: leave your email and we'll invite you.</p>
+    <form class="waitlist">
+      <label for="email">Email</label>
+      <div class="field"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="button">Join the waitlist</button></div>
+      <label class="check"><input type="checkbox" name="tester" checked> I want to test it early</label>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
   <h2>Install it</h2>
   <ol>
     <li>Open the download and drag Tocair into Applications.</li>
@@ -21,8 +36,8 @@
     <li>Turn on Screen Recording, Accessibility and Local Network when it asks, then choose Restart Tocair from its menu.</li>
     <li>Choose Pair New iPhone from the same menu and scan the code with your iPhone.</li>
   </ol>
-  <h2>The iPhone app</h2>
-  <p>It comes out on 2 February 2027. To try it before then, <a href="/?from=mac#join">join the waitlist</a> and tick "I have a Mac and want to test it early".</p>
 </main>
+<footer><div class="wrap"><p><a href="/">Home</a><a href="/privacy">Privacy</a><a href="mailto:hello@tocair.app">hello@tocair.app</a></p></div></footer>
+<script src="/waitlist.js"></script>
 </body>
 </html>
