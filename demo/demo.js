@@ -1,6 +1,6 @@
 // The live demo: one state, drawn on the monitor and, close up, in the phone. It plays each gesture by itself
 // until someone touches the phone; then they drive. Gestures match the app (home bar, edge swipes, hold times).
-import { Mac, START } from './mac.js?v=441a70cd';
+import { Mac, START } from './mac.js?v=8a55cd53';
 
 const $ = (s) => document.querySelector(s);
 const stage = $('#stage'), phone = $('#phone'), screen = phone.querySelector('.screen'), lens = phone.querySelector('.lens');
@@ -70,17 +70,6 @@ const scenes = {
     }
     await wait(500);
   },
-  async back() {
-    label('Swipe in from the left edge', 'to go back');
-    typing(false); set({ ...HOME, page: 'article', scroll: Math.max(S.scroll, 300), x: 840, y: 420 }); await wait(500);
-    await slide([0.03, 0.5], [0.52, 0.48], 520); lift(); set({ page: 'home', scroll: 0 }); await wait(1500);
-  },
-  async minimize() {
-    label('Swipe up on the home bar', 'to minimize the window');
-    typing(false); set({ ...HOME, x: 900, y: 520 }); await wait(600);
-    await slide([0.5, 0.885], [0.5, 0.76], 380, null, (t) => { bar.style.transform = `translateY(${-26 * t}px)`; });
-    lift(); set({ min: ['safari'], front: 'notes' }); await wait(1900);
-  },
   async type() {
     label('Type on the phone', 'and it appears on the Mac');
     typing(true); set({ ...HOME, min: ['safari'], front: 'notes', x: 905, y: 400, note: '' }); await wait(800);
@@ -94,13 +83,6 @@ const scenes = {
       await slide([0.5 - dir * 0.13, 0.885], [0.5 + dir * 0.2, 0.885], 460, null, (t) => { bar.style.transform = `translateX(${dir * 50 * t}px)`; set({ drag: dir * 330 * t }); });
       lift(); set({ space: to, drag: 0 }); await wait(1250);
     }
-  },
-  async mission() {
-    label('Swipe up and hold', 'for Mission Control');
-    typing(false); set({ ...HOME, x: 760, y: 470, note: NOTE }); await wait(600);
-    await slide([0.5, 0.885], [0.5, 0.74], 420, null, (t) => { bar.style.transform = `translateY(${-30 * t}px)`; }); await wait(450);
-    set({ mc: true }); await wait(900); lift(); await wait(1300);
-    set({ mc: false }); await wait(900);
   },
 };
 const order = Object.keys(scenes);
@@ -163,7 +145,7 @@ says.addEventListener('click', (e) => { if (e.target.closest('a') && driving) dr
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && driving) { drive(false); loop(); } });
 // Control Center, and the Mac's apps: the app's own screens, closed with a tap.
 const sheetEl = phone.querySelector('.sheet');
-function sheet(name) { if (name) sheetEl.src = `shots/${name}.webp?v=441a70cd`; phone.classList.toggle('sheeted', !!name); }
+function sheet(name) { if (name) sheetEl.src = `shots/${name}.webp?v=8a55cd53`; phone.classList.toggle('sheeted', !!name); }
 
 const ROWS = [['qwertyuiop', 0.056, 0.0986, 0.713], ['asdfghjkl', 0.102, 0.0996, 0.7746], ['zxcvbnm', 0.202, 0.0996, 0.8363]];
 function place(ch) {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><title>Sample screen</title><meta name="robots" content="noindex">
-<!-- The sample Mac screens (1600 x 900) that play inside the cards: ?edit, ?agent-phone, ?numbers-phone. Also ?lock, and -phone for a narrow window. As a still for app captures: add &still. -->
+<!-- The sample Mac screens (1600 x 900) that play inside the cards: ?film-phone, ?edit, ?agent-phone. Also ?numbers, ?lock, and -phone for a narrow window. As a still for app captures: add &still. -->
 <meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0}body{width:1600px;height:900px;overflow:hidden;font:15px/1.4 -apple-system,system-ui;position:relative;background:#111}
@@ -25,7 +25,7 @@ section{display:none;position:absolute;inset:0}
 #edit .head{position:absolute;left:868px;top:34px;bottom:0;width:2px;background:#ff4b3e}#edit .head::before{content:"";position:absolute;left:-7px;top:-10px;border:8px solid transparent;border-top-color:#ff4b3e;border-bottom:0}
 #edit .pop{position:absolute;left:700px;top:348px;width:340px;background:rgba(40,43,49,.96);border-radius:14px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}#edit .pop b{font-size:17px}#edit .pop u{display:block;height:7px;border-radius:4px;margin:12px 0 9px;background:linear-gradient(90deg,#4d9dff 82%,#4a4e57 82%)}#edit .pop p{font-size:14px;color:#b6bbc4}
 /* agent */
-#agent{background:url(photos/valley.webp?v=441a70cd) center/cover}
+#agent{background:url(photos/valley.webp?v=8a55cd53) center/cover}
 #agent .win{position:absolute;left:250px;top:70px;width:1100px;height:770px;background:#101216;border-radius:14px;color:#d8dce3;font:19px/1.62 ui-monospace,Menlo,monospace;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
 #agent header{height:44px;background:#1c1f25;display:flex;align-items:center;padding:0 18px;font:600 14px -apple-system;color:#9aa1ad}#agent header em{margin:auto;font-style:normal}
 #agent main{padding:24px 30px}#agent .ok{color:#5fd38d}#agent .dim{color:#7e8692}#agent .y{color:#ffd166}
@@ -40,15 +40,21 @@ section{display:none;position:absolute;inset:0}
 #numbers .note{position:absolute;right:40px;top:44px;width:400px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 14px 40px rgba(20,30,50,.2)}#numbers .note p{color:#555c67}
 /* narrow windows: an upright iPhone shows about 480 of the 1600 points */
 .phone#agent .win{left:572px;width:456px;top:60px;height:800px;font-size:15.5px}.phone#agent main{padding:18px 20px}.phone#agent .ask{padding:16px}.phone#agent .ask b{font-size:18px;line-height:1.35;display:block}.phone#agent .ask i{padding:7px 14px}
-.phone#numbers{background:url(photos/coast.webp?v=441a70cd) center/cover}.phone#numbers aside{display:none}.phone#numbers main{left:572px;right:auto;width:456px;top:60px;bottom:40px;background:#f4f5f7;border-radius:14px;padding:26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.phone#numbers{background:url(photos/coast.webp?v=8a55cd53) center/cover}.phone#numbers aside{display:none}.phone#numbers main{left:572px;right:auto;width:456px;top:60px;bottom:40px;background:#f4f5f7;border-radius:14px;padding:26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .phone#numbers h1{font-size:32px}.phone#numbers h1+p{font-size:15px;margin-bottom:16px}.phone#numbers .k{grid-template-columns:1fr 1fr;gap:12px}.phone#numbers .k div{padding:14px 16px}.phone#numbers .k div:first-child{grid-column:1/3}.phone#numbers .k b{font-size:27px}.phone#numbers .k div:first-child b{font-size:42px}.phone#numbers .chart{margin-top:12px;padding:16px}
-#lock{background:url(photos/lake.webp?v=441a70cd) center/cover;color:#fff;text-align:center}#lock p{margin-top:96px;font-size:26px;font-weight:600;opacity:.92}#lock h1{font-size:128px;line-height:1;font-weight:700;letter-spacing:-.03em;opacity:.95}
+#lock{background:url(photos/lake.webp?v=8a55cd53) center/cover;color:#fff;text-align:center}#lock p{margin-top:96px;font-size:26px;font-weight:600;opacity:.92}#lock h1{font-size:128px;line-height:1;font-weight:700;letter-spacing:-.03em;opacity:.95}
 #lock div{position:absolute;left:0;right:0;bottom:92px;font-size:19px;font-weight:600}#lock div img{display:block;width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 12px}#lock div span{display:block;width:210px;margin:12px auto 0;padding:7px;border-radius:20px;background:rgba(255,255,255,.25);font-size:15px;font-weight:400}
+/* film: made for the narrow window only */
+#film{background:#000;overflow:hidden}#film>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.1) brightness(.82)}
+#film .hud{position:absolute;left:592px;width:416px;bottom:56px;background:rgba(28,28,32,.82);border-radius:26px;padding:20px 24px 18px;color:#fff}#film .hud b{display:block;font-size:20px;text-align:center}
+#film .keys{display:flex;justify-content:center;gap:46px;align-items:center;margin:14px 0 12px}#film .keys svg{width:34px;height:34px;fill:#fff}#film .keys svg.big{width:48px;height:48px}
+#film .bar2{height:6px;border-radius:3px;background:#5b5d66;overflow:hidden}#film .bar2 u{display:block;height:100%;background:#fff}#film .tm{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;color:#c9cbd2;font-variant-numeric:tabular-nums}
+#film .cur{position:absolute;left:0;top:0;width:26px}
 </style>
 <section id="edit">
   <div class="bar"><b>Cutroom</b><span>File</span><span>Edit</span><span>Clip</span><span>Sequence</span><span>Window</span><i>Tue 22 Dec&ensp;09:41</i></div>
   <div class="side"><h4>Northbound, spring film</h4><div class="clips"></div></div>
-  <div class="view"><div><img src="photos/cliffs.webp?v=441a70cd"><h2>Northbound</h2></div></div>
+  <div class="view"><div><img src="photos/cliffs.webp?v=8a55cd53"><h2>Northbound</h2></div></div>
   <div class="insp"><b>Colour</b><div><span>Exposure</span><span>+0.3</span></div><u style="--v:58%"></u><div><span>Contrast</span><span>12</span></div><u style="--v:64%"></u><div><span>Warmth</span><span>−4</span></div><u style="--v:44%"></u><div><span>Shadows</span><span>+8</span></div><u style="--v:55%"></u><div><span>Saturation</span><span>+12</span></div><u style="--v:67%"></u></div>
   <div class="time"><div class="rule"><span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span><span>00:50</span><span>01:00</span><span>01:10</span><span>01:20</span></div><div class="head"></div></div>
   <div class="pop"><b>Exporting “Final cut 3”</b><u></u><p>82%, about 4 minutes left</p></div>
@@ -72,13 +78,17 @@ section{display:none;position:absolute;inset:0}
   <div class="k"><div><small>Revenue</small><b>$48,210</b><em>+12%</em></div><div><small>New customers</small><b>164</b><em>+31</em></div><div><small>Runway</small><b>17 months</b><em>+2</em></div></div>
   <div class="chart"><b>Revenue by week</b><svg viewBox="0 0 1180 330" width="100%"></svg></div></main>
 </section>
-<section id="lock"><p>Tuesday 22 December</p><h1>09:41</h1><div><img src="photos/coast.webp?v=441a70cd">Studio<span>Enter Password</span></div></section>
+<section id="film"><img src="photos/sun.webp?v=8a55cd53"><div class="hud"><b>The Last Ferry</b>
+  <div class="keys"><svg viewBox="0 0 24 24"><path d="M12 5v14L3 12zM21 5v14l-9-7z"/></svg><svg class="big" viewBox="0 0 24 24"><path class="pp" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14l9-7zM3 5v14l9-7z"/></svg></div>
+  <div class="bar2"><u style="width:62%"></u></div><div class="tm"><span>1:07:24</span><span>−41:18</span></div></div>
+  <svg class="cur" viewBox="0 0 24 32"><path d="M2 1.5v24l5.6-5.3 3.6 8.6 4.2-1.8-3.6-8.4h7.8z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></section>
+<section id="lock"><p>Tuesday 22 December</p><h1>09:41</h1><div><img src="photos/coast.webp?v=8a55cd53">Studio<span>Enter Password</span></div></section>
 <script>
 const [id, phone] = (location.search.slice(1).split('&')[0] || 'edit').split('-'), shown = document.getElementById(id); shown.style.display = 'block'; if (phone) shown.className = 'phone';
 const P = 'photos/', names = ['lake', 'valley', 'coast', 'sun', 'cliffs', 'road', 'racks', 'lake'];
-document.querySelector('.clips').innerHTML = names.map((n, i) => `<div><img src="${P}${n}.webp?v=441a70cd"><p>A00${i + 1}_${n}</p></div>`).join('');
+document.querySelector('.clips').innerHTML = names.map((n, i) => `<div><img src="${P}${n}.webp?v=8a55cd53"><p>A00${i + 1}_${n}</p></div>`).join('');
 const time = document.querySelector('.time'); let x = 60;
-[['lake', 250], ['sun', 190], ['road', 270], ['cliffs', 330], ['coast', 220], ['valley', 250]].forEach(([n, w]) => { time.insertAdjacentHTML('beforeend', `<div class="t" style="left:${x}px;top:110px;width:${w - 4}px">${`<img src="${P}${n}.webp?v=441a70cd">`.repeat(3)}<span>${n}</span></div>`); x += w; });
+[['lake', 250], ['sun', 190], ['road', 270], ['cliffs', 330], ['coast', 220], ['valley', 250]].forEach(([n, w]) => { time.insertAdjacentHTML('beforeend', `<div class="t" style="left:${x}px;top:110px;width:${w - 4}px">${`<img src="${P}${n}.webp?v=8a55cd53">`.repeat(3)}<span>${n}</span></div>`); x += w; });
 time.insertAdjacentHTML('beforeend', `<div class="t" style="left:310px;top:42px;width:420px;background:#5a3fb5"><span>Title: Northbound</span></div>`);
 const wave = (w, s) => `<svg viewBox="0 0 ${w} 62" preserveAspectRatio="none"><path d="${Array.from({ length: w / 4 }, (_, i) => { const h = 6 + 22 * Math.abs(Math.sin(i * s) * Math.cos(i * .37)); return `M${i * 4} ${36 - h}V${36 + h}`; }).join('')}" stroke="rgba(255,255,255,.6)" stroke-width="2"/></svg>`;
 time.insertAdjacentHTML('beforeend', `<div class="t wave" style="left:60px;top:184px;width:1500px">${wave(1500, .21)}<span>Voice</span></div><div class="t wave b" style="left:60px;top:254px;width:1500px">${wave(1500, .09)}<span>Harbour Lights: Low Tide</span></div>`);
@@ -91,7 +101,7 @@ const rects = all('.chart rect').map((r) => [r, +r.getAttribute('height')]), mon
 const PLAY = {
   edit: [16, (t) => {
     const x = 330 + (t / 16) * 1080, i = cuts.findIndex(([, a], n) => x < cuts[n + 1][1]), [name, a] = cuts[i], k = (x - a) / (cuts[i + 1][1] - a), im = $('.view img');
-    $('.head').style.left = x + 'px'; if (im.dataset.n !== name) { im.dataset.n = name; im.src = P + name + '.webp?v=441a70cd'; }
+    $('.head').style.left = x + 'px'; if (im.dataset.n !== name) { im.dataset.n = name; im.src = P + name + '.webp?v=8a55cd53'; }
     im.style.transform = `scale(${1.04 + k * 0.1}) translateX(${(0.5 - k) * 3}%)`; $('.view h2').style.opacity = part(x, 330, 400) * (1 - part(x, 650, 720));
     const done = clamp(0.62 + t / 16 * 0.46), left = Math.ceil((1 - done) * 22); $('.pop u').style.background = `linear-gradient(90deg,#4d9dff ${done * 100}%,#4a4e57 0)`;
     $('.pop b').textContent = done < 1 ? 'Exporting “Final cut 3”' : '“Final cut 3” is ready'; $('.pop p').textContent = done < 1 ? `${Math.floor(done * 100)}%, about ${left} minute${left > 1 ? 's' : ''} left` : 'Saved to Exports';
@@ -100,6 +110,14 @@ const PLAY = {
   numbers: [9, (t) => {
     const g = 0.6 + 0.4 * part(t, 0.2, 1.7), more = t > 5; rects.forEach(([r, h], n) => { const v = h * part(t, 0.2 + n * 0.09, 1.1 + n * 0.09) + (n === 11 && more ? 14 * part(t, 5, 5.6) : 0); r.setAttribute('height', v); r.setAttribute('y', 310 - v); });
     money[0].textContent = '$' + Math.round(48210 * g + (more ? 640 * part(t, 5, 5.6) : 0)).toLocaleString('en-US'); money[1].textContent = Math.round(164 * g) + (more ? 1 : 0); money[2].textContent = Math.round(17 * g) + ' months';
+  }],
+  film: [10, (t) => { // the pointer comes over and pauses; the film stops, then carries on
+    const at = Math.min(t, 3) + Math.max(0, t - 7), sec = 4044 + Math.floor(at), two = (n) => String(n).padStart(2, '0'), go = part(t, 1.2, 2.6);
+    $('img').style.transform = `scale(1.12) translateX(${1.6 * Math.sin(at / 6 * Math.PI)}%)`;
+    $('.cur').style.transform = `translate(${880 - 78 * go}px,${430 + 328 * go}px)`;
+    $('.pp').setAttribute('d', t > 3 && t < 7 ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
+    $('.big').style.transform = (t > 2.95 && t < 3.15) || (t > 6.95 && t < 7.15) ? 'scale(.86)' : '';
+    $('.tm span').textContent = `1:${two(Math.floor(sec / 60) - 60)}:${two(sec % 60)}`;
   }],
   agent: [11, (t) => {
     lines.forEach((l, n) => { l.style.opacity = n ? part(t, 0.3 + n * 0.6, 0.5 + n * 0.6) : 1; }); ask.style.opacity = part(t, 3.7, 4.1); ask.style.transform = `translateY(${14 * (1 - part(t, 3.7, 4.1))}px)`;

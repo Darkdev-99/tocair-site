@@ -101,7 +101,7 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .cards .device{position:relative}.cards article>.device{width:320px;justify-self:center;align-self:start;margin-top:56px}
 .creative{background:#1b1d22;color:#fff}.creative p:last-child,.agent p:last-child{color:#b9c0cb}
 .creative>.device.fold{width:112%;align-self:center;margin:0;justify-self:start}
-.founder{background:#dce8fb;color:var(--ink)}.founder p:last-child{color:#48505c}
+.evening{background:#3a2c33;color:#fff}.evening p:last-child{color:#d0c3c8}
 .agent{background:#233a3a;color:#fff}
 
 /* A sample Mac playing inside a phone. The frame is 1600 x 900; --k scales it, set from the box's height. */
@@ -150,6 +150,12 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .trio{padding-block:120px}.trio>div{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
 .trio .hang{margin:0 0 24px;padding:44px 0;align-items:center;background:var(--panel);border-radius:36px}.trio .hang .device{width:min(264px,76%)}
 .trio p{margin-top:6px}.trio .fine{margin-top:36px}
+
+/* Plans */
+.plans{padding-block:0 120px}.plans .wrap>div{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.plans article{background:var(--panel);border-radius:32px;padding:36px 40px}.plans .big{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin:8px 0 10px}
+.plans h3{color:var(--blue)}.plans ul{list-style:none;margin:22px 0 0;padding:0}.plans li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.plans li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:12px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;rotate:42deg}.plans .fine{margin-top:22px}
 
 /* The app */
 .device{border-radius:15.5%/7.2%;background:#050506;padding:2.4%;box-shadow:0 0 0 2px #83878f,0 0 0 3.5px #2b2d31,0 26px 60px rgba(14,24,42,.24)}
@@ -212,6 +218,7 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
   .cards .device{position:relative}.cards article>.device{width:min(250px,72%);margin:0 auto}.creative>.device.fold{width:150%;align-self:center}
   .modes{padding-block:70px 80px}.modes .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.pic{height:216px;margin-bottom:16px}
   .scene{width:205%;margin:0;aspect-ratio:1240/600;flex:none}.says p{font-size:17px}.desk .wrap{gap:18px}.motion .desk .wrap{justify-content:flex-start;padding-top:34px}.motion .scene{margin-top:22px}
+  .plans{padding-block:0 80px}.plans .wrap>div{grid-template-columns:1fr;gap:16px;margin-top:32px}.plans article{padding:28px 26px}.plans article+article ul{display:none}
   .trio{padding-block:80px}.trio>div{grid-template-columns:1fr;gap:44px;margin-top:34px}
   .connect{padding-block:80px}.connect ol{grid-template-columns:1fr;gap:32px;margin-top:36px}.private{grid-template-columns:1fr;gap:12px;padding:28px 26px;margin-top:48px}
   .questions{grid-template-columns:1fr;gap:28px;padding-block:80px}.last{padding-block:80px}
