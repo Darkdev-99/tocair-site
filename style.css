@@ -110,12 +110,9 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .live.wide iframe{transform:scale(var(--k,.5)) translateX(-49%)}
 
 /* Ways to connect */
-.modes{padding-block:90px 130px}.modes h2{max-width:15em}.modes h2+p{font-size:20px;margin-top:18px;max-width:34em}
-.track{--m:0;position:relative;height:52px;margin-top:60px;border-radius:26px;background:var(--ground);overflow:hidden}
-.track i{position:absolute;left:0;top:0;width:calc(100%/3);height:52px;border-radius:26px;background:var(--blue);color:#fff;font:600 18px/52px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-align:center;transform:translateX(calc(var(--m)*100%))}
-.modes ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.modes li{padding:0 28px}.modes li b{display:block;font-size:28px;letter-spacing:-.02em;transition:color .3s}.modes li span{color:var(--soft)}
-.motion .modes li:not(.on) b{color:#6d7684}
+.modes{padding-block:100px 120px}.modes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:center}
+.modes ul{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:18px}.modes li p{margin-top:3px}
+.ipad.device{padding:1.9%;border-radius:3.6%/5.4%}.device.ipad img{border-radius:1.8%/2.75%}
 
 /* The iPhone Duo as a laptop */
 .laptop{background:var(--night);color:#fff}.laptop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
@@ -162,8 +159,12 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .fold::after{content:"";position:absolute;inset:0 48.6%;background:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 45%,rgba(255,255,255,.08) 55%,transparent);pointer-events:none}
 .connect{background:var(--ground);padding-block:110px}
 .connect ol{list-style:none;counter-reset:n;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.connect ol li{counter-increment:n;border-top:2px solid var(--ink);padding-top:20px}
-.connect ol li::before{content:counter(n);display:block;font-size:19px;font-weight:700;color:var(--blue);margin-bottom:10px}
+.connect ol li{counter-increment:n}.connect h3::before{content:counter(n) ". "}.private h3::before{content:none!important}
+.pic{position:relative;height:300px;margin-bottom:24px;border-radius:28px;overflow:hidden;background:#dbe5f3}.pic .glass{display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#5d8fd6,#1c3f86)}
+.pic .device{position:absolute}.both .mon{left:10%;top:17%;width:62%}.both .mon .glass img{width:20%;border-radius:22%}.both .device{width:88px;right:12%;top:33%}.both .device .glass{aspect-ratio:402/874;border-radius:14%/6.4%}.both .device .glass img{width:46%;border-radius:22%}
+.scan>img{position:absolute;left:12%;top:26px;width:190px;height:auto;border-radius:12px;box-shadow:0 14px 40px rgba(24,40,66,.28)}
+.scan .device{width:128px;right:11%;top:64px}.scan .device .glass{position:relative;aspect-ratio:402/874;border-radius:14%/6.4%;background:#0b0c0e}.scan .device .glass img{width:128%;max-width:none;border-radius:4px;translate:0 8%}.scan i{position:absolute;left:14%;right:14%;top:35%;aspect-ratio:1;border:2.5px solid #fff;border-radius:18%}
+.open .device{width:210px;left:50%;margin-left:-105px;top:34px}.open .lens{position:absolute;left:4.9%;top:14.6%;width:90.2%;height:74%;border-radius:9%/5%;overflow:hidden}.open .lens img{height:100%;width:auto;max-width:none;border-radius:0;translate:-16% 0}
 .connect ol li p{margin-top:8px}
 .private{margin-top:72px;background:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:1fr 2fr;gap:48px}.private ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:var(--soft)}.private b{color:var(--ink)}.private a{color:var(--blue)}
 .questions{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:80px;padding-block:120px}
@@ -182,6 +183,7 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
 .status a{color:var(--blue)}
 
 @media (max-width:1100px){
+  .modes .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
   .hero .wrap{grid-template-columns:1fr;gap:44px;padding-block:52px 56px;min-height:0}
   .pitch{max-width:600px}
   .stage{--ph:600px}
@@ -208,12 +210,13 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
   .sub{font-size:18px}.why{padding-block:80px 20px}.why ul{grid-template-columns:1fr;gap:30px;margin-top:34px}
   .who{padding-block:80px 30px}.cards{margin-top:34px}.cards article{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:34px 28px 0;border-radius:30px;height:min(660px,calc(100svh - 96px));min-height:540px;margin-bottom:16px;align-items:start}.motion .cards article{top:80px}.cards p{font-size:17px}
   .cards .device{position:relative}.cards article>.device{width:min(250px,72%);margin:0 auto}.creative>.device.fold{width:150%;align-self:center}
-  .modes{padding-block:60px 90px}.track{margin-top:36px}.modes li{padding:0 8px}.modes li b{font-size:20px}.modes li span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
+  .modes{padding-block:70px 80px}.modes .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.pic{height:216px;margin-bottom:16px}
   .scene{width:205%;margin:0;aspect-ratio:1240/600;flex:none}.says p{font-size:17px}.desk .wrap{gap:18px}.motion .desk .wrap{justify-content:flex-start;padding-top:34px}.motion .scene{margin-top:22px}
   .trio{padding-block:80px}.trio>div{grid-template-columns:1fr;gap:44px;margin-top:34px}
   .connect{padding-block:80px}.connect ol{grid-template-columns:1fr;gap:32px;margin-top:36px}.private{grid-template-columns:1fr;gap:12px;padding:28px 26px;margin-top:48px}
   .questions{grid-template-columns:1fr;gap:28px;padding-block:80px}.last{padding-block:80px}
 }
+@media (min-width:761px) and (max-width:1100px){.connect ol{gap:28px}.pic{height:250px}.scan>img{left:-22px;top:30px;width:158px}.scan .device{width:96px;right:12px;top:84px}.open .device{width:180px;margin-left:-90px}}
 /* Upright screens, phones and tablets: words above, picture below */
 @media (max-width:760px),(max-aspect-ratio:1/1){
   .hands .wrap{grid-template-columns:minmax(0,1fr);gap:0;height:100%;align-content:end;justify-items:center}.hands .words{width:100%;align-self:start}.hands .hold{padding-bottom:0}

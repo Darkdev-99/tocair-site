@@ -1,5 +1,6 @@
 // The page's scroll scenes. Without this file, or with reduced motion, every section is still there, at rest.
-import { Mac, START } from './mac.js?v=bdac6a9b';
+import { Mac, START } from './mac.js?v=441a70cd';
+import { inbox, letter } from './mail.js?v=441a70cd';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -10,6 +11,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // A still hand holds the phone. One clock moves both the touch circle and the Mac, so they cannot drift apart.
 const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li'), held = new Mac($('#held')), lens = $('.lens', hand), bar = $('.homebar', hand), dot = $('.finger', hand);
 held.root.classList.add('near'); held.gap = 529;
+// The hand's Mac has Mail open where the one at the top has Safari.
+held.root.classList.add('mail'); held.first = 'Mail'; held.el.page.home.innerHTML = inbox; held.el.page.article.innerHTML = letter; held.$('.url').textContent = 'Inbox'; held.$('.wall').src = 'demo/photos/coast.webp?v=441a70cd';
 const HOME = { ...START, x: 640, y: 700, front: 'safari', min: [], page: 'home', scroll: 0, mc: false, drag: 0, note: '' };
 const W = 541, H = 1177; // the phone's screen in the Mac's pixels
 // Each gesture: its length, and its touches as [down, starts moving, stops, up, from x, y, to x, y], in seconds and parts of the phone's screen.
@@ -50,7 +53,7 @@ new IntersectionObserver(seen).observe(hand); document.addEventListener('visibil
 
 /* ---- The desk ---- */
 const desk = $('.desk'), scene = $('.scene'), arrow = $('.arrow'), pad = $$('.pad .lens img'), edges = $$('.edge', scene), refs = $$('.refs'), says = $$('.says > div');
-refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp?v=bdac6a9b" alt="">`).join('') + '</span>'; });
+refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp?v=441a70cd" alt="">`).join('') + '</span>'; });
 const box = {}; // the screens' places inside the scene; measured only when the layout changes
 function measure() {
   const o = scene.getBoundingClientRect();
@@ -97,7 +100,7 @@ function drawTurn(p) {
 }
 if (!still) new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
-  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp?v=bdac6a9b`; }
+  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp?v=441a70cd`; }
 }, { rootMargin: '150%' }).observe(turn);
 
 /* ---- Sample Macs in the cards, and Face ID ---- */
@@ -108,7 +111,7 @@ $$('.face,.pull').forEach((el) => acts.observe(el));
 new ResizeObserver(([e]) => e.target.style.setProperty('--h', `${e.contentRect.height}px`)).observe($('.pull'));
 
 /* ---- Scrolling ---- */
-const pins = $$('.pin'), track = $('.modes .track'), modes = $$('.modes li'), cards = $$('.cards article');
+const pins = $$('.pin'), cards = $$('.cards article');
 const through = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 function scrolled() {
   queued = false;
@@ -116,8 +119,6 @@ function scrolled() {
   choose(Math.min(steps.length - 1, Math.floor(through(pins[0]) * steps.length)));
   drawTurn(through(pins[1]));
   drawDesk(through(desk));
-  const r = track.getBoundingClientRect(), m = part(innerHeight * 0.86 - r.top, 0, innerHeight * 0.62) * 2;
-  track.style.setProperty('--m', m); modes.forEach((el, i) => el.classList.toggle('on', Math.round(m) === i));
   cards.forEach((c, i) => { const n = cards[i + 1]; if (n) c.style.setProperty('--c', clamp(1 - (n.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight)); });
 }
 let queued = false;

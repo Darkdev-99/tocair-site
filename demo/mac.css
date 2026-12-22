@@ -10,13 +10,13 @@
 .mac .menubar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;gap:20px;padding:0 18px;color:#fff;font-size:14.5px;font-weight:500;text-shadow:0 0 6px rgba(0,0,0,.35);transition:background .3s}
 .mac.full-space .menubar{transform:translateY(-34px)}
 .mac .menus{display:flex;gap:20px}.mac .menus b{font-weight:700}
-.mac .apple{width:14px;height:17px;background:currentColor;-webkit-mask:url(icons/apple.webp?v=bdac6a9b) center/contain no-repeat;mask:url(icons/apple.webp?v=bdac6a9b) center/contain no-repeat}
+.mac .apple{width:14px;height:17px;background:currentColor;-webkit-mask:url(icons/apple.webp?v=441a70cd) center/contain no-repeat;mask:url(icons/apple.webp?v=441a70cd) center/contain no-repeat}
 .mac .right{margin-left:auto;display:flex;gap:16px;align-items:center}
 .mac .dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:26px;background:rgba(245,248,252,.34);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 30px rgba(0,0,0,.25);transition:transform .4s,opacity .3s}
 .mac.full-space .dock,.mac.mc .dock{transform:translate(-50%,110px)}
 .mac .dock span{position:relative;width:60px;height:60px}.mac .dock img{width:60px;height:60px}
 .mac .dock hr{width:1px;height:46px;border:0;background:rgba(255,255,255,.45);margin:0 6px}
-.mac .dock [data-app=finder]::after,.mac .dock [data-app=safari]::after,.mac .dock [data-app=notes]::after,.mac .dock [data-app=music]::after,.mac .dock [data-app=photos]::after{content:"";position:absolute;left:50%;bottom:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(20,24,30,.75)}
+.mac .dock [data-app=finder]::after,.mail .dock [data-app=mail]::after,.mac .dock [data-app=safari]::after,.mac .dock [data-app=notes]::after,.mac .dock [data-app=music]::after,.mac .dock [data-app=photos]::after{content:"";position:absolute;left:50%;bottom:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(20,24,30,.75)}
 .mac .cursor{position:absolute;left:-2px;top:-1px;z-index:50;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .mac .cursor path{transform-origin:2px 2px}
 .mac .cursor.hit path{animation:mac-hit .28s ease-out}
@@ -87,7 +87,7 @@
 .near .lead{grid-template-columns:1fr;gap:16px}.near .lead img{height:236px}.near .lead h2{font-size:34px;margin:5px 0 8px}
 .near .row{grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.near .card:nth-child(3){display:none}.near .card img{height:110px}
 .near .story{padding:0 30px 80px}.near .story .big{width:calc(100% + 60px);margin:0 -30px 24px;height:250px}.near .story h1{font-size:34px}
-.near .dock{gap:3px;padding:7px 9px}.near .dock span:is([data-app=apps],[data-app=mail],[data-app=calendar],[data-app=maps],[data-app=reminders],[data-app=settings]),.near .dock hr~span:nth-last-child(2){display:none}
+.near .dock{gap:3px;padding:7px 9px}.near:not(.mail) .dock [data-app=mail],.near.mail .dock [data-app=safari]{display:none}.near .dock span:is([data-app=apps],[data-app=calendar],[data-app=maps],[data-app=reminders],[data-app=settings]),.near .dock hr~span:nth-last-child(2){display:none}
 .near .safari.min,.near .safari.back{--dx:-110px;--dy:428px}
 .near .full{grid-template-columns:1fr}.near .full aside{display:none}.near .full main,.near .music main{padding:54px 30px 0}
 .near .album{gap:22px}.near .album img{width:190px;height:190px}.near .full h1{font-size:36px}.near .full h4{font-size:20px}.near .album small{display:none}
@@ -95,3 +95,12 @@
 .near .grid{grid-template-columns:1fr 1fr;grid-auto-rows:206px}
 .near .mcbar{left:546px;right:546px;gap:16px}.near .mcbar img{width:140px;height:79px}
 .mac.near.mc .safari{transform:translate(-118px,40px) scale(.5)}.mac.near.mc .notes{transform:translate(98px,92px) scale(.5)}
+
+/* Mail, in the hand's window */
+.mail .page{padding:0 24px 60px}.mail .home h1{font-size:34px;letter-spacing:-.02em;margin:20px 0 8px}
+.mail .home .row{display:grid;grid-template-columns:44px 1fr;gap:14px;margin:0;padding:13px 0;border-top:1px solid #e8e9ec}
+.mail .row i{width:44px;height:44px;border-radius:50%;color:#fff;font:600 19px/44px -apple-system,system-ui;text-align:center}
+.mail .row b{font-size:17px}.mail .row time{float:right;font-size:14px;color:#7a8089}.mail .row h4{font-size:15.5px;margin-top:1px}.mail .row p{font-size:15px;line-height:1.35;color:#686e77}
+.mail .row.new b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#0a6cff;margin-right:7px}
+.mail .band{margin:0 -24px 26px;padding:44px 24px 38px;background:#c2571a;color:#fff}.mail .band b{display:block;font:700 38px/1 Georgia,"New York",serif}.mail .band span{display:block;margin-top:10px;font-size:15px}
+.mail .story ul{margin:0;padding:0;list-style:none;font-size:18px}.mail .story li{padding:8px 0;border-bottom:1px solid #ececef}
