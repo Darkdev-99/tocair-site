@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+<channel>
+<title>Tocair for Mac</title>
+<item>
+<title>0.2.0 (8)</title>
+<pubDate>Tue, 22 Dec 2026 17:31:52 +0000</pubDate>
+<sparkle:version>8</sparkle:version>
+<sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+<enclosure url="https://github.com/Darkdev-99/tocair-site/releases/download/mac-0.2.0-8/Tocair-Mac.dmg" type="application/octet-stream" sparkle:edSignature="jrGQQKgYm88L77SK++R7eoUp+gC6H/ScqNf4wvTFbPKvKAg1OF+XQJMRYUkTyZuPValAEndO0QLYKM3ALFbxBw==" length="21403465" />
+</item>
+</channel>
+</rss>
