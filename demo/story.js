@@ -1,6 +1,5 @@
 // The page's scroll scenes. Without this file, or with reduced motion, every section is still there, at rest.
-import { Mac, START } from './mac.js';
-import { PATHS, thumbAt, films } from './hand.js';
+import { stage } from './hand.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -8,53 +7,22 @@ const part = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- The hand ---- */
-// The film is the clock: what the Mac shows is worked out from the film's own time, so thumb and screen cannot drift apart.
-const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li'), held = new Mac($('#held')), lens = $('.lens', hand), bar = $('.homebar', hand), glass = $('canvas', hand);
-held.root.classList.add('near'); held.gap = 529;
-const HOME = { ...START, x: 640, y: 700, front: 'safari', min: [], page: 'home', scroll: 0, mc: false, drag: 0, note: '' };
-const K = PATHS.map((g) => g.k), W = 541, H = 1177; // the phone's screen in the Mac's pixels
-const swipes = [[0.45, 0.95, 0, 1], [2.2, 2.7, 1, 2], [4, 4.5, 2, 1], [5.6, 6.1, 1, 0]], strokes = [[0.35, 1.05], [1.75, 2.45], [3.15, 3.85]];
-const barUp = (v) => `translateY(${(v - 0.88) * H * 0.4 * lens.clientHeight / 900}px)`;
-const SHOW = [
-  (t, u, v) => { const [a, b] = thumbAt(K[0], clamp(t, 0.5, 1.75)); return { x: 590 + (a - 0.44) * W * 2.2, y: 585 + (b - 0.7) * H * 2.2, page: t > 2.48 && t < 5 ? 'article' : 'home', tap: t > 2.48 && t < 5 }; },
-  (t) => ({ page: 'article', x: 930, y: 420, scroll: strokes.reduce((s, [a, b]) => { const from = thumbAt(K[1], a)[1]; return s + (from - thumbAt(K[1], clamp(t, a, b))[1]) * H * 1.7 + 90 * part(t, b, b + 0.7); }, 0) * (1 - part(t, 4.6, 5.3)) }),
-  (t, u, v) => ({ x: 680, y: 846, min: t > 1.28 && t < 3.9 ? ['safari'] : [], front: t > 1.95 && t < 3.9 ? 'notes' : 'safari', tap: t > 3.9, bar: t > 0.75 && t < 1.28 ? barUp(v) : '' }),
-  (t, u) => { const s = swipes.filter(([a]) => t >= a).at(-1); if (!s) return {}; const on = t < s[1], d = u - thumbAt(K[3], s[0])[0]; return { x: 960, y: 760, space: on ? s[2] : s[3], drag: on ? d * W * 1.7 : 0, bar: on ? `translateX(${d * 160}px)` : '' }; },
-  (t, u, v) => ({ x: 700, y: 520, mc: t > 1.55 && t < 4, tap: t > 4, bar: t > 0.7 && t < 2.35 ? barUp(v) : '' }),
-];
-let tapped = false;
-function show(i, t) {
-  const [u, v] = thumbAt(K[i], t), { bar: b = '', tap = false, ...s } = SHOW[i](t, u, v), S = { ...HOME, x: 800, y: 470, ...s };
-  held.draw(S); held.look({ ...S, x: 800, y: 450 }, lens.clientWidth, lens.clientHeight); bar.style.transform = b;
-  if (tap && !tapped) held.click(); tapped = tap;
-}
-const reel = PATHS.map((g, i) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, loop: true, preload: 'none', src: `shots/hand-${g.n}.mp4` }); v.dataset.i = i; return v; });
-const film = still ? null : films(glass);
-let step = -1, inView = false, tick = 0, begun = 0;
-function frame() {
-  if (!inView || still) return;
-  const v = reel[step]; tick = requestAnimationFrame(frame);
-  if (film && v.readyState > 1 && !v.paused) { film(v); hand.classList.add('playing'); show(step, v.currentTime); }
-  else if (v.dataset.stuck) show(step, ((performance.now() - begun) / 1000) % PATHS[step].len); // films blocked (Low Power Mode): the Mac still plays, over the resting hand
-}
+const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li');
+let puppet, step = -1, inView = false, tick = 0, begun = 0;
+function frame() { tick = requestAnimationFrame(frame); puppet.show(step, ((performance.now() - begun) / 1000) % puppet.doc.clips[step].len); }
 function play() {
-  reel.forEach((v, i) => { if (i !== step || !inView) v.pause(); });
-  cancelAnimationFrame(tick); if (still || !inView || step < 0) return;
-  const v = reel[step]; begun = performance.now(); v.play().then(() => { delete v.dataset.stuck; }, (e) => { if (e.name === 'NotAllowedError') { v.dataset.stuck = 1; hand.classList.remove('playing'); } }); frame();
-  const next = reel[step + 1]; if (next) next.preload = 'auto';
+  cancelAnimationFrame(tick); if (!puppet || step < 0) return;
+  if (still) return void puppet.show(step, [0.6, 1, 2.6, 0.8, 2.2][step]);
+  if (inView) { begun = performance.now(); frame(); }
 }
-function choose(i) {
-  if (i === step) return;
-  if (step >= 0) reel[i].currentTime = 0;
-  step = i; steps.forEach((el, n) => el.classList.toggle('on', n === i)); if (still) show(i, [0.4, 1.4, 2.6, 1.8, 2.2][i]); play();
-}
+function choose(i) { if (i === step) return; step = i; steps.forEach((el, n) => el.classList.toggle('on', n === i)); play(); }
+stage(hand).then((s) => { puppet = s; new ResizeObserver(() => { if (still || !inView) s.show(Math.max(0, step), 0.6); }).observe(hand); play(); });
 steps.forEach((el, i) => $('button', el).addEventListener('click', () => {
   if (still) return choose(i);
   scrollTo({ top: hands.offsetTop + (hands.offsetHeight - innerHeight) * (i + 0.5) / steps.length, behavior: 'smooth' });
 }));
 const seen = () => { const r = hand.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight && !document.hidden; if (on !== inView) { inView = on; play(); } };
 new IntersectionObserver(seen).observe(hand); document.addEventListener('visibilitychange', seen);
-new ResizeObserver(() => show(Math.max(0, step), 0)).observe(lens);
 
 /* ---- The desk ---- */
 const desk = $('.desk'), scene = $('.scene'), arrow = $('.arrow'), pad = $$('.pad .lens img'), edges = $$('.edge', scene), refs = $$('.refs'), says = $$('.says > div');
@@ -92,20 +60,20 @@ function drawDesk(p) {
   pad.forEach((im, i) => { im.style.opacity = +(over === !!i); im.style.width = `${iw}px`; im.style.transform = `translate(${-clamp(x * iw - lw / 2, 0, iw - lw)}px,${-clamp(y * ih - lh / 2, 0, ih - lh)}px)`; });
 }
 
-/* ---- The iPhone Duo, 64 rendered frames turned by the scroll ---- */
+/* ---- The iPhone Duo, 78 rendered frames turned by the scroll ---- */
 const turn = $('.turn'), sheet = $('canvas', turn).getContext('2d'), states = $$('.states li'), shots = [];
 let shot = -1;
 function drawTurn(p) {
-  const f = Math.round(p < 0.5 ? 31 * clamp((p - 0.06) / 0.34) : 31 + 32 * clamp((p - 0.58) / 0.32));
-  states.forEach((el, i) => el.classList.toggle('on', i === (f < 14 ? 0 : f < 48 ? 1 : 2)));
+  const f = Math.round(p < 0.5 ? 45 * clamp((p - 0.04) / 0.38) : 45 + 32 * clamp((p - 0.58) / 0.32));
+  states.forEach((el, i) => el.classList.toggle('on', i === (f < 28 ? 0 : f < 62 ? 1 : 2)));
   if (!shots.length) return;
-  let n = f; for (let d = 1; d < 64 && !shots[n]?.naturalWidth; d++) n = shots[f - d]?.naturalWidth ? f - d : shots[f + d]?.naturalWidth ? f + d : n; // the nearest one that has arrived
+  let n = f; for (let d = 1; d < 78 && !shots[n]?.naturalWidth; d++) n = shots[f - d]?.naturalWidth ? f - d : shots[f + d]?.naturalWidth ? f + d : n; // the nearest one that has arrived
   if (n === shot || !shots[n].naturalWidth) return;
-  shot = n; sheet.clearRect(0, 0, 1040, 880); sheet.drawImage(shots[n], 0, 0); turn.classList.add('playing');
+  shot = n; sheet.clearRect(0, 0, 1404, 1188); sheet.drawImage(shots[n], 0, 0); turn.classList.add('playing');
 }
 if (!still) new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
-  for (let i = 0; i < 64; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp`; }
+  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp`; }
 }, { rootMargin: '150%' }).observe(turn);
 
 /* ---- Sample Macs in the cards, and Face ID ---- */
