@@ -1,5 +1,5 @@
 // The page's scroll scenes. Without this file, or with reduced motion, every section is still there, at rest.
-import { stage } from './hand.js?v=e47280cb';
+import { Mac, START } from './mac.js?v=85e11d45';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -7,16 +7,40 @@ const part = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- The hand ---- */
-const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li');
-let puppet, step = -1, inView = false, tick = 0, begun = 0;
-function frame() { tick = requestAnimationFrame(frame); puppet.show(step, ((performance.now() - begun) / 1000) % puppet.doc.clips[step].len); }
-function play() {
-  cancelAnimationFrame(tick); if (!puppet || step < 0) return;
-  if (still) return void puppet.show(step, [0.6, 1, 2.6, 0.8, 2.2][step]);
-  if (inView) { begun = performance.now(); frame(); }
+// A still hand holds the phone. One clock moves both the touch circle and the Mac, so they cannot drift apart.
+const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li'), held = new Mac($('#held')), lens = $('.lens', hand), bar = $('.homebar', hand), dot = $('.finger', hand);
+held.root.classList.add('near'); held.gap = 529;
+const HOME = { ...START, x: 640, y: 700, front: 'safari', min: [], page: 'home', scroll: 0, mc: false, drag: 0, note: '' };
+const W = 541, H = 1177; // the phone's screen in the Mac's pixels
+// Each gesture: its length, and its touches as [down, starts moving, stops, up, from x, y, to x, y], in seconds and parts of the phone's screen.
+const TOUCH = [
+  { len: 5.6, k: [[0.5, 0.65, 1.75, 1.9, 0.3, 0.68, 0.62, 0.5], [2.4, 2.4, 2.5, 2.58, 0.62, 0.5, 0.62, 0.5]] },
+  { len: 5.4, k: [[0.3, 0.38, 1.05, 1.1, 0.92, 0.66, 0.92, 0.4], [1.7, 1.78, 2.45, 2.5, 0.92, 0.66, 0.92, 0.4], [3.1, 3.18, 3.85, 3.9, 0.92, 0.66, 0.92, 0.4]] },
+  { len: 5.8, k: [[0.5, 0.7, 1.28, 1.34, 0.5, 0.865, 0.5, 0.62], [3.75, 3.75, 3.9, 3.98, 0.5, 0.6, 0.5, 0.6]] },
+  { len: 7.2, k: [[0.3, 0.45, 0.95, 1, 0.62, 0.865, 0.3, 0.865], [2.05, 2.2, 2.7, 2.75, 0.62, 0.865, 0.3, 0.865], [3.85, 4, 4.5, 4.55, 0.34, 0.865, 0.66, 0.865], [5.45, 5.6, 6.1, 6.15, 0.34, 0.865, 0.66, 0.865]] },
+  { len: 6, k: [[0.5, 0.7, 1.45, 2.35, 0.5, 0.865, 0.5, 0.6], [3.85, 3.85, 4, 4.08, 0.5, 0.5, 0.5, 0.5]] },
+];
+const spot = ([, a, b, , x0, y0, x1, y1], t) => { const e = part(t, a, b); return [mix(x0, x1, e), mix(y0, y1, e)]; };
+const barUp = (v) => `translateY(${(v - 0.865) * H * 0.4 * lens.clientHeight / 900}px)`, spaces = [[0, 1], [1, 2], [2, 1], [1, 0]];
+const SHOW = [
+  (t, k) => { const [a, b] = spot(k[0], t), open = t > 2.5 && t < 5; return { x: 590 + (a - 0.3) * W * 1.1, y: 585 + (b - 0.68) * H * 1.2, page: open ? 'article' : 'home', tap: open }; },
+  (t, k) => ({ page: 'article', x: 930, y: 420, scroll: k.reduce((s, q) => s + (q[5] - spot(q, t)[1]) * H + 90 * part(t, q[2], q[2] + 0.7), 0) * (1 - part(t, 4.6, 5.3)) }),
+  (t, k) => ({ x: 680, y: 846, min: t > 1.28 && t < 3.9 ? ['safari'] : [], front: t > 1.95 && t < 3.9 ? 'notes' : 'safari', tap: t > 3.9, bar: t < 1.3 ? barUp(spot(k[0], t)[1]) : '' }),
+  (t, k) => { const i = k.findLastIndex((q) => t >= q[1]); if (i < 0) return {}; const on = t < k[i][2], d = spot(k[i], t)[0] - k[i][4]; return { x: 960, y: 760, space: spaces[i][+!on], drag: on ? d * W * 1.4 : 0, bar: on ? `translateX(${d * 130}px)` : '' }; },
+  (t, k) => ({ x: 700, y: 520, mc: t > 1.5 && t < 4, tap: t > 4, bar: t < 2.35 ? barUp(spot(k[0], t)[1]) : '' }),
+];
+let step = -1, inView = false, tick = 0, begun = 0, tapped = false;
+function show(i, t) {
+  const { k } = TOUCH[i], q = k.findLast((n) => t >= n[0]) || k[0], [x, y] = spot(q, t), { bar: b = '', tap = false, ...s } = SHOW[i](t, k), S = { ...HOME, x: 800, y: 470, ...s };
+  held.draw(S); held.look({ ...S, x: 800, y: 450 }, lens.clientWidth, lens.clientHeight); bar.style.transform = b;
+  dot.style.left = `${x * 100}%`; dot.style.top = `${y * 100}%`; dot.classList.toggle('down', t >= q[0] && t < q[3]);
+  if (tap && !tapped) held.click(); tapped = tap;
 }
+const rest = () => show(Math.max(0, step), [1.3, 0.8, 1, 0.7, 2][Math.max(0, step)]);
+function frame() { tick = requestAnimationFrame(frame); show(step, ((performance.now() - begun) / 1000) % TOUCH[step].len); }
+function play() { cancelAnimationFrame(tick); if (step < 0) return; if (still) return rest(); if (inView) { begun = performance.now(); frame(); } }
 function choose(i) { if (i === step) return; step = i; steps.forEach((el, n) => el.classList.toggle('on', n === i)); play(); }
-stage(hand).then((s) => { puppet = s; new ResizeObserver(() => { if (still || !inView) s.show(Math.max(0, step), 0.6); }).observe(hand); play(); });
+new ResizeObserver(() => { if (still || !inView) rest(); }).observe(lens);
 steps.forEach((el, i) => $('button', el).addEventListener('click', () => {
   if (still) return choose(i);
   scrollTo({ top: hands.offsetTop + (hands.offsetHeight - innerHeight) * (i + 0.5) / steps.length, behavior: 'smooth' });
@@ -26,7 +50,7 @@ new IntersectionObserver(seen).observe(hand); document.addEventListener('visibil
 
 /* ---- The desk ---- */
 const desk = $('.desk'), scene = $('.scene'), arrow = $('.arrow'), pad = $$('.pad .lens img'), edges = $$('.edge', scene), refs = $$('.refs'), says = $$('.says > div');
-refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp?v=e47280cb" alt="">`).join('') + '</span>'; });
+refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp?v=85e11d45" alt="">`).join('') + '</span>'; });
 const box = {}; // the screens' places inside the scene; measured only when the layout changes
 function measure() {
   const o = scene.getBoundingClientRect();
@@ -73,7 +97,7 @@ function drawTurn(p) {
 }
 if (!still) new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
-  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp?v=e47280cb`; }
+  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp?v=85e11d45`; }
 }, { rootMargin: '150%' }).observe(turn);
 
 /* ---- Sample Macs in the cards, and Face ID ---- */

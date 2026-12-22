@@ -85,8 +85,8 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .hand{--hs:min(calc(100svh - 92px),56vw,880px);--pw:calc(var(--hs)*.393);position:relative;width:var(--hs);height:var(--hs)}
 .hand .screen{position:absolute;left:12.36%;top:5.55%;width:39.3%;height:82.8%;border-radius:calc(var(--hs)*.045);overflow:hidden;background:#000}
 .hand .screen>img{position:absolute;inset:0;width:100%;height:100%}
-.hand .body,.hand .photo,.hand canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hand.playing .photo{visibility:hidden}
+.hand .photo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hand .finger{--d:calc(var(--hs)*.058);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
 
 /* Who it's for: cards that slide over one another */
 .who{padding-block:120px 60px}.who h2{max-width:13em}
