@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tocair: control your Mac from your iPhone</title>
+<meta name="description" content="See your Mac's screen on your iPhone and use it from the couch: trackpad, keyboard, files, sound and controls. Join the waitlist.">
+<meta property="og:title" content="Tocair: your Mac, from the couch">
+<meta property="og:description" content="See your Mac's screen on your iPhone and control it. Launching 2 February 2027.">
+<meta property="og:image" content="https://tocair.app/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="/"><img src="icon.png" alt="" width="32" height="32">Tocair</a>
+  <a href="#join">Join the waitlist</a>
+</header>
+<main>
+  <section class="wrap hero" id="join">
+    <div>
+      <h1>Your Mac, from the couch.</h1>
+      <p class="lead">Tocair shows your Mac's screen on your iPhone and lets you use it: point, type, open files, play music, lock it for the night.</p>
+      <form id="waitlist">
+        <label for="email">Email</label>
+        <div class="row">
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <button>Join the waitlist</button>
+        </div>
+        <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early</label>
+        <p id="status" role="status"></p>
+        <p class="small">Launching 2 February 2027 on iPhone. We email you about the launch and testing only. <a href="privacy.html">Privacy</a></p>
+      </form>
+    </div>
+    <img class="phone" src="shots/keyboard.jpg" width="414" height="900" alt="The app on an iPhone: the Mac's screen above a full keyboard with Mac keys">
+  </section>
+
+  <section class="wrap feature">
+    <img class="phone" src="shots/remote.jpg" width="414" height="900" loading="lazy" alt="The part of the Mac's screen around the pointer, filling the iPhone">
+    <div>
+      <h2>Text you can read on a phone</h2>
+      <p>Most remote apps shrink the whole desktop. Tocair shows the part around your pointer, large, and follows it as you move. The picture itself is the trackpad.</p>
+    </div>
+  </section>
+
+  <section class="wrap feature flip">
+    <img class="phone" src="shots/control.jpg" width="414" height="900" loading="lazy" alt="Controls for the Mac: lock, sleep, Wi-Fi, volume, restart and more">
+    <div>
+      <h2>The buttons you'd get up for</h2>
+      <p>Lock it, change the volume, keep it awake, or turn off its screen while you carry on using it. Unlock it with Face ID when you come back.</p>
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <img class="phone" src="shots/apps.jpg" width="414" height="900" loading="lazy" alt="The Mac's apps shown as icons on the iPhone">
+    <div>
+      <h2>Apps and files, one tap away</h2>
+      <p>Open any app on your Mac, browse its folders, and save a file to your iPhone. Copy on one, paste on the other.</p>
+    </div>
+  </section>
+
+  <section class="wrap private">
+    <h2>It stays between your devices</h2>
+    <p>Your screen, typing and files travel encrypted between your iPhone and your Mac. There's no Tocair account, no ads and no tracking.</p>
+    <a class="button" href="#join">Join the waitlist</a>
+  </section>
+</main>
+<footer class="wrap small">
+  <p>Tocair needs an iPhone with iOS 17 or later and the free companion app on your Mac. <a href="privacy.html">Privacy</a> · <a href="mailto:hello@tocair.app">Contact</a></p>
+  <p>Apple, Mac, iPhone and Face ID are trademarks of Apple Inc.</p>
+</footer>
+<script>
+// Filled in by build.py. The key is Supabase's public one: the table only accepts new rows.
+const API = "https://jbxewxzwcypyyackjxuo.supabase.co", KEY = "sb_publishable_errqneTf9-8xODn6Z7LpDQ_ClhXyPAK";
+const form = document.getElementById("waitlist"), status = document.getElementById("status");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!API) { status.textContent = "The waitlist isn't open yet. Please try again soon."; return; }
+  const button = form.querySelector("button");
+  button.disabled = true; status.textContent = "";
+  try {
+    const r = await fetch(API + "/rest/v1/waitlist", {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ email: form.email.value.trim().toLowerCase(), tester: form.tester.checked,
+        source: (new URLSearchParams(location.search).get("from") || "").slice(0, 40) })
+    });
+    if (!r.ok && r.status !== 409) throw new Error(r.status); // 409: already on the list
+    form.reset();
+    status.textContent = "You're on the list. We'll email you before launch.";
+  } catch { status.textContent = "That didn't go through. Check your connection and try again."; }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
