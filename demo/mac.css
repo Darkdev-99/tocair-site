@@ -1,0 +1,75 @@
+/* The drawn Mac, at its own 1600 x 900 size; the page scales it. */
+.mac{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;background:#0b0f14;transform-origin:0 0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#1d1d1f;text-align:left;user-select:none;-webkit-user-select:none;letter-spacing:0}
+.mac *{box-sizing:border-box;margin:0}
+.mac img{display:block;object-fit:cover;-webkit-user-drag:none}
+.mac .spaces{position:absolute;inset:0;transition:transform .55s cubic-bezier(.22,.9,.24,1)}
+.mac.dragging .spaces{transition:none}
+.mac .space{position:absolute;top:0;width:1600px;height:900px;overflow:hidden}
+.mac .music{left:1640px}.mac .photos{left:3280px}
+.mac .wall{position:absolute;inset:0;width:100%;height:100%}
+.mac .menubar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;gap:20px;padding:0 18px;color:#fff;font-size:14.5px;font-weight:500;text-shadow:0 0 6px rgba(0,0,0,.35);transition:background .3s}
+.mac.full-space .menubar{transform:translateY(-34px)}
+.mac .menus{display:flex;gap:20px}.mac .menus b{font-weight:700}
+.mac .apple{width:14px;height:17px;background:currentColor;-webkit-mask:url(icons/apple.webp) center/contain no-repeat;mask:url(icons/apple.webp) center/contain no-repeat}
+.mac .right{margin-left:auto;display:flex;gap:16px;align-items:center}
+.mac .dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:26px;background:rgba(245,248,252,.34);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 30px rgba(0,0,0,.25);transition:transform .4s,opacity .3s}
+.mac.full-space .dock,.mac.mc .dock{transform:translate(-50%,110px)}
+.mac .dock span{position:relative;width:60px;height:60px}.mac .dock img{width:60px;height:60px}
+.mac .dock hr{width:1px;height:46px;border:0;background:rgba(255,255,255,.45);margin:0 6px}
+.mac .dock [data-app=finder]::after,.mac .dock [data-app=safari]::after,.mac .dock [data-app=notes]::after,.mac .dock [data-app=music]::after,.mac .dock [data-app=photos]::after{content:"";position:absolute;left:50%;bottom:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(20,24,30,.75)}
+.mac .cursor{position:absolute;left:-2px;top:-1px;z-index:50;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.mac .cursor path{transform-origin:2px 2px}
+.mac .cursor.hit path{animation:mac-hit .28s ease-out}
+@keyframes mac-hit{40%{transform:scale(.78)}}
+.mac .win{position:absolute;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 50px rgba(0,0,0,.28);transition:transform .5s cubic-bezier(.22,.9,.24,1),box-shadow .3s;z-index:1;transform-origin:50% 50%}
+.mac .win.front{z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.16),0 30px 80px rgba(0,0,0,.42)}
+.mac .lights{display:inline-flex;gap:9px}.mac .lights i{width:13px;height:13px;border-radius:50%;background:#d3d3d6}
+.mac .front .lights i:nth-child(1){background:#ff5f57}.mac .front .lights i:nth-child(2){background:#febc2e}.mac .front .lights i:nth-child(3){background:#28c840}
+/* Safari */
+.mac .safari{left:300px;top:64px;width:1080px;height:722px}
+.mac .safari header{height:54px;display:flex;align-items:center;gap:22px;padding:0 20px;background:#f7f7f8;border-bottom:1px solid #e5e5e8}
+.mac .nav{display:flex;gap:16px;color:#55555a;font-size:24px;line-height:1}.mac .nav u{text-decoration:none;width:22px;text-align:center}.mac .nav:last-child{font-size:17px;align-items:center}
+.mac .url{flex:1;max-width:520px;margin:0 auto;height:34px;border-radius:17px;background:#e9e9ec;display:grid;place-items:center;font-size:14px;color:#3a3a3c}
+.mac .view{position:relative;height:668px;overflow:hidden;background:#fff}
+.mac .page{position:absolute;left:0;right:0;top:0;padding:0 48px 60px;transition:left .42s cubic-bezier(.22,.9,.24,1);background:#fff;min-height:100%}
+.mac .home{left:0}.mac .story{left:100%;width:100%;right:auto;padding:0 318px 80px}
+.mac [data-page=article] .story{left:0}.mac [data-page=article] .home{left:-25%;right:25%}
+.mac .mast{display:flex;align-items:center;gap:28px;height:70px;font-size:15px;color:#5b6068}.mac .mast strong{font:700 24px/1 Georgia,"New York",serif;color:#14181d;margin-right:auto}
+.mac .lead{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:center}.mac .lead img{width:100%;height:330px;border-radius:10px}
+.mac .page small{display:block;color:#0a6cd6;font-size:13px;font-weight:600}
+.mac .lead h2{font:700 37px/1.12 Georgia,"New York",serif;margin:8px 0 12px;letter-spacing:-.01em}.mac .lead p{font-size:17px;color:#53585f}
+.mac .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}.mac .card img{width:100%;height:176px;border-radius:10px;margin-bottom:12px}.mac .card b{font:700 19px/1.25 Georgia,"New York",serif;display:block;margin-top:3px}
+.mac .story .big{width:calc(100% + 636px);max-width:none;margin:0 -318px 34px;height:390px}
+.mac .story h1{font:700 40px/1.1 Georgia,"New York",serif;margin:10px 0 22px}.mac .story h3{font:700 26px/1.2 Georgia,"New York",serif;margin:34px 0 12px}
+.mac .story p{font:19px/1.62 Georgia,"New York",serif;margin-bottom:18px;color:#2a2e33}.mac .story img:not(.big){width:100%;height:290px;border-radius:10px;margin:30px 0 0}
+/* Notes */
+.mac .notes{left:180px;top:118px;width:1040px;height:640px;display:grid;grid-template-columns:200px 270px 1fr}
+.mac .notes aside,.mac .full aside{background:#f1f1f3;padding:20px 12px;border-right:1px solid #e3e3e6}
+.mac .notes aside .lights{margin:0 0 24px 8px}
+.mac aside h6{font-size:12px;font-weight:600;color:#8a8a8f;margin:14px 10px 6px}.mac aside p{padding:7px 10px;border-radius:9px;font-size:14.5px;display:flex;justify-content:space-between}.mac aside s{text-decoration:none;color:#8a8a8f}
+.mac .notes .on{background:#fbd65b}
+.mac .list{padding:64px 10px 0;border-right:1px solid #ececef}.mac .list div{padding:11px 12px;border-radius:10px}.mac .list b,.mac .list span{display:block}.mac .list span{font-size:13px;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mac .list .on span{color:#5a4a10}
+.mac .notes article{padding:26px 36px}.mac .notes time{display:block;text-align:center;font-size:12px;color:#9a9a9f;margin-bottom:18px}.mac .notes h1{font-size:28px;letter-spacing:-.01em;margin-bottom:14px}.mac .notes article p{font-size:19px;line-height:1.5;margin-bottom:12px}
+.mac .typed i{display:none;width:2px;height:23px;background:#e0a800;vertical-align:-5px;margin-left:1px;animation:mac-caret 1.1s steps(1) infinite}
+.mac.typing .typed i{display:inline-block}@keyframes mac-caret{50%{opacity:0}}
+/* Minimize: narrows at the foot, then drops into its Dock icon */
+.mac .win.min{animation:mac-genie .62s cubic-bezier(.5,0,.7,.6) forwards;pointer-events:none}
+.mac .safari.min{--dx:-181px;--dy:426px}.mac .notes.min{--dx:148px;--dy:423px}
+@keyframes mac-genie{0%{clip-path:polygon(0 0,100% 0,100% 50%,100% 100%,0 100%,0 50%)}35%{clip-path:polygon(0 0,100% 0,88% 50%,56% 100%,44% 100%,12% 50%);transform:translate(0,30px)}100%{clip-path:polygon(38% 0,62% 0,58% 50%,54% 100%,46% 100%,42% 50%);transform:translate(var(--dx),var(--dy)) scale(.06);opacity:0;visibility:hidden}}
+/* Mission Control */
+.mac .mcbar{position:absolute;left:0;right:0;top:-170px;height:150px;display:flex;justify-content:center;gap:26px;padding-top:18px;background:rgba(20,28,36,.35);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);transition:top .42s cubic-bezier(.22,.9,.24,1);z-index:5;color:#fff;text-align:center;font-size:14px}
+.mac.mc .mcbar{top:0}.mac .mcbar img{width:160px;height:90px;border-radius:8px;margin-bottom:7px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.mac .mcbar div:first-child img{outline:3px solid #fff;outline-offset:2px}
+.mac.mc .menubar{opacity:0}
+.mac.mc .wall{filter:brightness(.8)}.mac .wall{transition:filter .4s}
+.mac.mc .safari{transform:translate(-430px,95px) scale(.62)}.mac.mc .notes{transform:translate(440px,85px) scale(.64)}
+/* Music and Photos, full screen */
+.mac .full{position:absolute;inset:0;background:#fff;display:grid;grid-template-columns:250px 1fr}.mac .full aside{padding:26px 14px}.mac .full aside .on{background:#dfdfe3;font-weight:600}
+.mac .full main{position:relative;padding:48px 60px}
+.mac .music main{padding:48px 230px 0 200px}
+.mac .album{display:flex;gap:38px;align-items:flex-end}.mac .album img{width:270px;height:270px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.mac .full h1{font-size:44px;letter-spacing:-.02em;line-height:1.1}.mac .full h4{font-size:26px;font-weight:500;color:#f0304f;margin:2px 0 6px}.mac .full small{color:#77777c;font-size:14px}
+.mac .btn{display:block;width:132px;margin-top:20px;padding:10px 0;border-radius:11px;background:#f0304f;color:#fff;font-weight:600;font-size:15px;text-align:center}
+.mac ol{list-style:none;padding:0;margin-top:32px}.mac ol li{display:grid;grid-template-columns:44px 1fr 210px 60px;padding:13px 14px;border-radius:9px;font-size:15.5px;border-bottom:1px solid #f0f0f2}.mac ol b{font-weight:500}.mac ol span,.mac ol em,.mac ol time{color:#85858a;font-style:normal}.mac ol .on{background:#fdeaee}.mac ol .on span,.mac ol .on b{color:#f0304f}
+.mac .now{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:600px;height:70px;border-radius:35px;display:flex;align-items:center;gap:16px;padding:0 28px 0 14px;background:rgba(250,250,252,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 12px 34px rgba(0,0,0,.18);font-size:20px;color:#2c2c2e}.mac .now div{margin-right:auto;font-size:15px;line-height:1.3}.mac .now small{display:block}.mac .now img{width:46px;height:46px;border-radius:9px}
+.mac .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:318px;gap:6px;margin-top:22px}.mac .grid img{width:100%;height:100%;border-radius:4px}.mac .grid .w{grid-column:span 2}

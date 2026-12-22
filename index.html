@@ -2,81 +2,137 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tocair: control your Mac from your iPhone</title>
-<meta name="description" content="See your Mac's screen on your iPhone and use it from the couch: trackpad, keyboard, files, sound and controls. Join the waitlist.">
-<meta property="og:title" content="Tocair: your Mac, from the couch">
-<meta property="og:description" content="See your Mac's screen on your iPhone and control it. Launching 2 February 2027.">
-<meta property="og:image" content="https://tocair.app/icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tocair: use your Mac like a phone</title>
+<meta name="description" content="Tocair puts your Mac's screen on your iPhone. Swipe, tap and type on the phone, and the Mac does it. Join the waitlist.">
+<meta name="theme-color" content="#eef2f7">
+<link rel="canonical" href="https://tocair.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tocair.app/">
+<meta property="og:title" content="Tocair: use your Mac like a phone">
+<meta property="og:description" content="Swipe, tap and type on your iPhone, and your Mac does it. Launching 2 February 2027.">
+<meta property="og:image" content="https://tocair.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo/mac.css">
 </head>
 <body>
-<header class="wrap bar">
-  <a class="brand" href="/"><img src="icon.png" alt="" width="32" height="32">Tocair</a>
-  <a href="#join">Join the waitlist</a>
-</header>
+<a class="skip" href="#join">Skip to the waitlist</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="icon.png" alt="" width="34" height="34">Tocair</a>
+  <nav><a href="#app">The app</a><a href="#connect">Setup</a><a href="#questions">Questions</a></nav>
+  <a class="button small-button" href="#join">Join the waitlist</a>
+</div></header>
 <main>
-  <section class="wrap hero" id="join">
-    <div>
-      <h1>Your Mac, from the couch.</h1>
-      <p class="lead">Tocair shows your Mac's screen on your iPhone and lets you use it: point, type, open files, play music, lock it for the night.</p>
-      <form id="waitlist">
+  <section class="hero"><div class="wrap">
+    <div class="pitch" id="join">
+      <h1>Use your Mac like a phone.</h1>
+      <p class="lead">Tocair puts your Mac's screen on your iPhone. Swipe, tap and type on the phone, and the Mac does it.</p>
+      <form class="waitlist">
         <label for="email">Email</label>
-        <div class="row">
-          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-          <button>Join the waitlist</button>
-        </div>
+        <div class="field"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="button">Join the waitlist</button></div>
         <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early</label>
-        <p id="status" role="status"></p>
-        <p class="small">Launching 2 February 2027 on iPhone. We email you about the launch and testing only. <a href="privacy.html">Privacy</a></p>
+        <p class="status" role="status"></p>
       </form>
+      <p class="fine">Launching 2 February 2027 on iPhone and iPad. We only email you about testing and the launch.</p>
     </div>
-    <img class="phone" src="shots/keyboard.jpg" width="414" height="900" alt="The app on an iPhone: the Mac's screen above a full keyboard with Mac keys">
+    <div class="stage" id="stage">
+      <div class="monitor" aria-hidden="true"><div class="glass"><div id="big"></div></div></div>
+      <div class="phone" id="phone" role="img" aria-label="A working model of Tocair on an iPhone. The buttons below play each gesture.">
+        <div class="screen">
+          <img class="chrome" src="shots/remote.webp" width="804" height="1748" alt=""><img class="chrome keys" src="shots/keyboard.webp" width="804" height="1748" alt="">
+          <div class="lens"><div id="small"></div><i class="homebar"></i></div>
+          <i class="island"></i><i class="key"></i><i class="finger"></i><i class="finger two"></i>
+        </div>
+      </div>
+      <div class="controls">
+        <p id="says" aria-live="off"><b>Slide a finger</b> to move the pointer, tap to click</p>
+        <div class="chips" role="group" aria-label="Play a gesture">
+          <button data-play="point">Point and tap</button><button data-play="scroll">Scroll</button><button data-play="back">Go back</button><button data-play="minimize">Minimize</button><button data-play="type">Type</button><button data-play="switch">Switch apps</button><button data-play="mission">Mission Control</button>
+          <button id="pause" aria-pressed="false">Pause</button>
+        </div>
+        <button id="try" class="button">Try it with your finger</button>
+        <p class="hint">Go on, drag on the phone. It works.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pair wrap" id="app">
+    <article class="panel">
+      <div class="hang"><div class="device"><img src="shots/keyboard.webp" width="804" height="1748" loading="lazy" alt="Tocair on an iPhone: a note open on the Mac, above a full keyboard with Mac keys"></div></div>
+      <h2>A phone keyboard with Mac keys</h2>
+      <p>Autocorrect and dictation work as you'd expect. Command, Option, Control and Tab are there too, for everything a phone keyboard leaves out.</p>
+    </article>
+    <article class="panel">
+      <div class="hang"><div class="device"><img src="shots/control.webp" width="804" height="1748" loading="lazy" alt="Tocair's Control Center on an iPhone: Lock, Display, Sleep, Awake, Wi-Fi, Bluetooth, Focus and volume for the Mac"></div></div>
+      <h2>Control Center for your Mac</h2>
+      <p>Lock it, turn it down, or switch off its screen and carry on from the phone. Unlock it with Face ID when you're back.</p>
+    </article>
   </section>
 
-  <section class="wrap feature">
-    <img class="phone" src="shots/remote.jpg" width="414" height="900" loading="lazy" alt="The part of the Mac's screen around the pointer, filling the iPhone">
+  <section class="wide"><div class="wrap">
+    <h2>Turn it sideways for the whole desktop</h2>
+    <p>Upright, Tocair follows your pointer so text stays readable. On its side, you get everything at once.</p>
+    <div class="device flat"><img src="shots/sideways.webp" width="1800" height="828" loading="lazy" alt="The Mac's whole screen, a photo library, filling an iPhone held sideways"></div>
+  </div></section>
+
+  <section class="wrap split">
     <div>
-      <h2>Text you can read on a phone</h2>
-      <p>Most remote apps shrink the whole desktop. Tocair shows the part around your pointer, large, and follows it as you move. The picture itself is the trackpad.</p>
+      <h2>Every app and file on your Mac</h2>
+      <p>Open an app from its icon. Browse the Mac's folders and save a file to your iPhone, or send one back. Copy on one, paste on the other.</p>
+    </div>
+    <div class="duo">
+      <div class="device"><img src="shots/apps.webp" width="804" height="1748" loading="lazy" alt="The Mac's apps as icons on the iPhone, with a search field"></div>
+      <div class="device"><img src="shots/files.webp" width="804" height="1748" loading="lazy" alt="The Mac's home folder on the iPhone"></div>
     </div>
   </section>
 
-  <section class="wrap feature flip">
-    <img class="phone" src="shots/control.jpg" width="414" height="900" loading="lazy" alt="Controls for the Mac: lock, sleep, Wi-Fi, volume, restart and more">
+  <section class="connect" id="connect"><div class="wrap">
+    <h2>Set up once, in three steps</h2>
+    <ol>
+      <li><h3>Put Tocair on both</h3><p>The iPhone app from the App Store, and the free app on your Mac.</p></li>
+      <li><h3>Scan the code</h3><p>Point your iPhone at the code on the Mac's screen. The two are now paired.</p></li>
+      <li><h3>Open it anywhere</h3><p>At home it finds your Mac by itself. With the Pro plan, it reaches it over the internet too.</p></li>
+    </ol>
+    <div class="private"><h3>Your screen stays yours</h3><p>What you see, type and copy goes encrypted between your iPhone and your Mac. Tocair has no account of its own, no ads and no tracking. <a href="privacy.html">Read the privacy policy</a></p></div>
+  </div></section>
+
+  <section class="wrap questions" id="questions">
+    <h2>Questions</h2>
     <div>
-      <h2>The buttons you'd get up for</h2>
-      <p>Lock it, change the volume, keep it awake, or turn off its screen while you carry on using it. Unlock it with Face ID when you come back.</p>
+      <details><summary>What do I need?</summary><p>An iPhone or iPad with iOS 17 or later, and a Mac with macOS 14 or later.</p></details>
+      <details><summary>What will it cost?</summary><p>Tocair will be a subscription with a 3-day free trial. The Mac app is free, and so is testing before launch.</p></details>
+      <details><summary>Do both need to be on the same Wi-Fi?</summary><p>No. Keep Wi-Fi switched on, and the iPhone connects straight to a Mac close by, even without a shared network.</p></details>
+      <details><summary>How do I test it early?</summary><p>Tick the box when you join. We'll email you an invitation as places open in January.</p></details>
     </div>
   </section>
 
-  <section class="wrap feature">
-    <img class="phone" src="shots/apps.jpg" width="414" height="900" loading="lazy" alt="The Mac's apps shown as icons on the iPhone">
-    <div>
-      <h2>Apps and files, one tap away</h2>
-      <p>Open any app on your Mac, browse its folders, and save a file to your iPhone. Copy on one, paste on the other.</p>
-    </div>
-  </section>
-
-  <section class="wrap private">
-    <h2>It stays between your devices</h2>
-    <p>Your screen, typing and files travel encrypted between your iPhone and your Mac. There's no Tocair account, no ads and no tracking.</p>
-    <a class="button" href="#join">Join the waitlist</a>
-  </section>
+  <section class="last"><div class="wrap">
+    <img src="icon.png" alt="" width="88" height="88">
+    <h2>Be there on 2 February 2027</h2>
+    <form class="waitlist">
+      <label for="email2">Email</label>
+      <div class="field"><input id="email2" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="button">Join the waitlist</button></div>
+      <label class="check"><input type="checkbox" name="tester"> I have a Mac and want to test it early</label>
+      <p class="status" role="status"></p>
+    </form>
+  </div></section>
 </main>
-<footer class="wrap small">
-  <p>Tocair needs an iPhone with iOS 17 or later and the free companion app on your Mac. <a href="privacy.html">Privacy</a> · <a href="mailto:hello@tocair.app">Contact</a></p>
-  <p>Apple, Mac, iPhone and Face ID are trademarks of Apple Inc.</p>
-</footer>
+<footer><div class="wrap">
+  <p><a href="mac">Tocair for Mac</a><a href="privacy.html">Privacy</a><a href="mailto:hello@tocair.app">hello@tocair.app</a></p>
+  <p>The app screens are from Tocair itself, showing a sample Mac. The demo at the top is a model of it. Apple, Mac, macOS, iPhone, iPad, Face ID and Safari are trademarks of Apple Inc. Tocair isn't made or endorsed by Apple.</p>
+  <p>Photographs, cropped, from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Sl%C3%B8verfjorden_towards_northeast,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_September.jpg">Ximonic (Simo Räsänen)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Codfish_Drying_Flake,_%C3%85_i_Lofoten_20150608_1.jpg">DXR</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; Eric Kilby, <a href="https://commons.wikimedia.org/wiki/File:East_Coastal_Cliffs_-_Iceland.jpg">1</a> and <a href="https://commons.wikimedia.org/wiki/File:Coastline_Looking_North_-_Iceland.jpg">2</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Road_at_Vi%C3%B0arei%C3%B0i_-_Faroe_Islands_(50518168417).jpg">Sanshiro KUBOTA</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; Barry Marsh, public domain.</p>
+</div></footer>
+<script type="module" src="demo/demo.js"></script>
 <script>
 // Filled in by build.py. The key is Supabase's public one: the table only accepts new rows.
 const API = "https://jbxewxzwcypyyackjxuo.supabase.co", KEY = "sb_publishable_errqneTf9-8xODn6Z7LpDQ_ClhXyPAK";
-const form = document.getElementById("waitlist"), status = document.getElementById("status");
-form.addEventListener("submit", async e => {
+for (const form of document.querySelectorAll(".waitlist")) form.addEventListener("submit", async e => {
   e.preventDefault();
+  const status = form.querySelector(".status"), button = form.querySelector("button");
   if (!API) { status.textContent = "The waitlist isn't open yet. Please try again soon."; return; }
-  const button = form.querySelector("button");
   button.disabled = true; status.textContent = "";
   try {
     const r = await fetch(API + "/rest/v1/waitlist", {
