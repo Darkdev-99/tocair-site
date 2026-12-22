@@ -82,8 +82,8 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .steps span{display:block;color:var(--soft);transition:opacity .3s}
 .motion .steps span{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s cubic-bezier(.22,.9,.24,1),opacity .3s}
 .steps .on b{color:var(--ink)}.motion .steps .on span{max-height:3.2em;opacity:1}
-.hand{--hs:min(calc(100svh - 92px),56vw,880px);--pw:calc(var(--hs)*.393);position:relative;width:var(--hs);height:var(--hs)}
-.hand .screen{position:absolute;left:12.36%;top:5.55%;width:39.3%;height:82.8%;border-radius:calc(var(--hs)*.045);overflow:hidden;background:#000}
+.hand{--hs:min(calc(100svh - 92px),56vw,880px);--pw:calc(var(--hs)*.381);position:relative;width:var(--hs);height:var(--hs)}
+.hand .screen{position:absolute;left:13%;top:5.55%;width:38.08%;height:82.8%;border-radius:calc(var(--hs)*.04);overflow:hidden;background:#000}
 .hand .screen>img{position:absolute;inset:0;width:100%;height:100%}
 .hand .photo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hand .finger{--d:calc(var(--hs)*.058);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
