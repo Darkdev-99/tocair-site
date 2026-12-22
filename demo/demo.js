@@ -1,6 +1,6 @@
 // The live demo: one state, drawn on the monitor and, close up, in the phone. It plays each gesture by itself
 // until someone touches the phone; then they drive. Gestures match the app (home bar, edge swipes, hold times).
-import { Mac, START } from './mac.js?v=48152845';
+import { Mac, START } from './mac.js?v=52859db2';
 
 const $ = (s) => document.querySelector(s);
 const stage = $('#stage'), phone = $('#phone'), screen = phone.querySelector('.screen'), lens = phone.querySelector('.lens');
@@ -163,7 +163,7 @@ says.addEventListener('click', (e) => { if (e.target.closest('a') && driving) dr
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && driving) { drive(false); loop(); } });
 // Control Center, and the Mac's apps: the app's own screens, closed with a tap.
 const sheetEl = phone.querySelector('.sheet');
-function sheet(name) { if (name) sheetEl.src = `shots/${name}.webp?v=48152845`; phone.classList.toggle('sheeted', !!name); }
+function sheet(name) { if (name) sheetEl.src = `shots/${name}.webp?v=52859db2`; phone.classList.toggle('sheeted', !!name); }
 
 const ROWS = [['qwertyuiop', 0.056, 0.0986, 0.713], ['asdfghjkl', 0.102, 0.0996, 0.7746], ['zxcvbnm', 0.202, 0.0996, 0.8363]];
 function place(ch) {

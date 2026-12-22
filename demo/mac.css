@@ -10,7 +10,7 @@
 .mac .menubar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;gap:20px;padding:0 18px;color:#fff;font-size:14.5px;font-weight:500;text-shadow:0 0 6px rgba(0,0,0,.35);transition:background .3s}
 .mac.full-space .menubar{transform:translateY(-34px)}
 .mac .menus{display:flex;gap:20px}.mac .menus b{font-weight:700}
-.mac .apple{width:14px;height:17px;background:currentColor;-webkit-mask:url(icons/apple.webp?v=48152845) center/contain no-repeat;mask:url(icons/apple.webp?v=48152845) center/contain no-repeat}
+.mac .apple{width:14px;height:17px;background:currentColor;-webkit-mask:url(icons/apple.webp?v=52859db2) center/contain no-repeat;mask:url(icons/apple.webp?v=52859db2) center/contain no-repeat}
 .mac .right{margin-left:auto;display:flex;gap:16px;align-items:center}
 .mac .dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:26px;background:rgba(245,248,252,.34);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 30px rgba(0,0,0,.25);transition:transform .4s,opacity .3s}
 .mac.full-space .dock,.mac.mc .dock{transform:translate(-50%,110px)}

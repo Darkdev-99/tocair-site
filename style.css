@@ -69,7 +69,7 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 /* Scroll scenes: a .pin is tall only when motion is on; its .hold stays put while the page moves through it */
 .pin .hold{position:relative;overflow:clip;padding-block:110px}
 .motion .pin .hold{position:sticky;top:0;height:100svh;min-height:600px;padding:68px 0 0;display:grid;align-items:center}
-.motion .pin{height:300svh}.motion .hands.pin{height:460svh}
+.motion .pin{height:300svh}.motion .hands.pin{height:270svh}
 @supports (animation-timeline:view()){.motion .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes rise{from{transform:translateY(110px)}}}
 
 /* The hand */
@@ -87,6 +87,11 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .hand .screen>img{position:absolute;inset:0;width:100%;height:100%}
 .hand .photo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hand .finger{--d:calc(var(--hs)*.058);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
+
+/* Why this one */
+.sub{text-wrap:pretty;font-size:20px;margin-top:18px;max-width:34em;color:var(--soft)}
+.why{padding-block:120px 40px}.why ul{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.why li{border-top:2px solid var(--ink);padding-top:22px}.why li p{margin-top:8px}
 
 /* Who it's for: cards that slide over one another */
 .who{padding-block:120px 60px}.who h2{max-width:13em}
@@ -118,7 +123,7 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .laptop .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0}
 .turn{position:relative;width:min(100%,calc((100svh - 60px)*1.18));aspect-ratio:1040/880;margin:auto;scale:1.12}.turn canvas,.turn img{position:absolute;inset:0;width:100%;height:100%}.turn.playing img{visibility:hidden}
 .states{list-style:none;margin:32px 0 0;padding:0;max-width:22em}.states li{padding:10px 0;color:#aab2be;transition:opacity .35s}.states b{display:block;font-size:23px;letter-spacing:-.015em;color:#fff}.motion .states li:not(.on){opacity:.42}
-.motion .laptop.pin{height:420svh}
+.motion .laptop.pin{height:250svh}
 
 /* The desk */
 .desk{background:linear-gradient(#eef2f7,#dfe6ef)}.desk .wrap{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:20px 0}
@@ -157,10 +162,10 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .fold::after{content:"";position:absolute;inset:0 48.6%;background:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 45%,rgba(255,255,255,.08) 55%,transparent);pointer-events:none}
 .connect{background:var(--ground);padding-block:110px}
 .connect ol{list-style:none;counter-reset:n;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.connect li{counter-increment:n;border-top:2px solid var(--ink);padding-top:20px}
-.connect li::before{content:counter(n);display:block;font-size:19px;font-weight:700;color:var(--blue);margin-bottom:10px}
-.connect li p,.private p{margin-top:8px}
-.private{margin-top:72px;background:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:1fr 2fr;gap:48px}.private p{margin:0}.private a{color:var(--blue)}
+.connect ol li{counter-increment:n;border-top:2px solid var(--ink);padding-top:20px}
+.connect ol li::before{content:counter(n);display:block;font-size:19px;font-weight:700;color:var(--blue);margin-bottom:10px}
+.connect ol li p{margin-top:8px}
+.private{margin-top:72px;background:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:1fr 2fr;gap:48px}.private ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:var(--soft)}.private b{color:var(--ink)}.private a{color:var(--blue)}
 .questions{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:80px;padding-block:120px}
 details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:20px;padding:22px 40px 22px 0;list-style:none;position:relative;letter-spacing:-.01em}
@@ -200,6 +205,7 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
   .full .chips{display:none}.full #says{font-size:16px;line-height:1.35}.full #try{order:1;margin:0;height:44px;line-height:44px;padding:0 20px;flex:none}
   .full .monitor{width:var(--mw)}.full .phone{margin-top:-6px;flex:none}
   .pin .hold{padding-block:72px}
+  .sub{font-size:18px}.why{padding-block:80px 20px}.why ul{grid-template-columns:1fr;gap:30px;margin-top:34px}
   .who{padding-block:80px 30px}.cards{margin-top:34px}.cards article{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:34px 28px 0;border-radius:30px;height:min(660px,calc(100svh - 96px));min-height:540px;margin-bottom:16px;align-items:start}.motion .cards article{top:80px}.cards p{font-size:17px}
   .cards .device{position:relative}.cards article>.device{width:min(250px,72%);margin:0 auto}.creative>.device.fold{width:150%;align-self:center}
   .modes{padding-block:60px 90px}.track{margin-top:36px}.modes li{padding:0 8px}.modes li b{font-size:20px}.modes li span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
