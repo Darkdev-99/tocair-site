@@ -1,5 +1,5 @@
 // The page's scroll scenes. Without this file, or with reduced motion, every section is still there, at rest.
-import { stage } from './hand.js';
+import { stage } from './hand.js?v=e47280cb';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -26,7 +26,7 @@ new IntersectionObserver(seen).observe(hand); document.addEventListener('visibil
 
 /* ---- The desk ---- */
 const desk = $('.desk'), scene = $('.scene'), arrow = $('.arrow'), pad = $$('.pad .lens img'), edges = $$('.edge', scene), refs = $$('.refs'), says = $$('.says > div');
-refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp" alt="">`).join('') + '</span>'; });
+refs.forEach((r) => { r.innerHTML = '<b><s></s><s></s><s></s>References</b><span>' + ['valley', 'coast', 'sun', 'road'].map((n) => `<img src="demo/photos/${n}.webp?v=e47280cb" alt="">`).join('') + '</span>'; });
 const box = {}; // the screens' places inside the scene; measured only when the layout changes
 function measure() {
   const o = scene.getBoundingClientRect();
@@ -64,16 +64,16 @@ function drawDesk(p) {
 const turn = $('.turn'), sheet = $('canvas', turn).getContext('2d'), states = $$('.states li'), shots = [];
 let shot = -1;
 function drawTurn(p) {
-  const f = Math.round(p < 0.5 ? 45 * clamp((p - 0.04) / 0.38) : 45 + 32 * clamp((p - 0.58) / 0.32));
+  const f = Math.round(p < 0.5 ? 45 * clamp((p - 0.04) / 0.38) : 45 + 32 * clamp((p - 0.56) / 0.28));
   states.forEach((el, i) => el.classList.toggle('on', i === (f < 28 ? 0 : f < 62 ? 1 : 2)));
   if (!shots.length) return;
   let n = f; for (let d = 1; d < 78 && !shots[n]?.naturalWidth; d++) n = shots[f - d]?.naturalWidth ? f - d : shots[f + d]?.naturalWidth ? f + d : n; // the nearest one that has arrived
   if (n === shot || !shots[n].naturalWidth) return;
-  shot = n; sheet.clearRect(0, 0, 1404, 1188); sheet.drawImage(shots[n], 0, 0); turn.classList.add('playing');
+  shot = n; sheet.clearRect(0, 0, sheet.canvas.width, sheet.canvas.height); sheet.drawImage(shots[n], 0, 0); turn.classList.add('playing');
 }
 if (!still) new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
-  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp`; }
+  for (let i = 0; i < 78; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp?v=e47280cb`; }
 }, { rootMargin: '150%' }).observe(turn);
 
 /* ---- Sample Macs in the cards, and Face ID ---- */

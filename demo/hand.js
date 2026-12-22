@@ -1,6 +1,6 @@
 // The hand on the page: a photograph bent by pins, and the Mac its thumb controls.
 // The puppet tool (website/puppet) runs this same file, so what is seen there is what the page plays.
-import { Mac, START } from './mac.js';
+import { Mac, START } from './mac.js?v=e47280cb';
 
 export const SIZE = 720, SCREEN = [89, 40, 283, 596]; // the photo's own units; the phone's screen in it: x, y, width, height
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (t) => t * t * (3 - 2 * t), part = (p, a, b) => ease(clamp((p - a) / (b - a)));
@@ -117,9 +117,9 @@ const W = 541, H = 1177; // the phone's screen in the Mac's pixels
 const swipes = [[0.45, 0.95, 0, 1], [2.2, 2.7, 1, 2], [4, 4.5, 2, 1], [5.6, 6.1, 1, 0]], strokes = [[0.35, 1.05], [1.75, 2.45], [3.15, 3.85]];
 
 export async function stage(hand) {
-  const get = (f) => fetch(new URL(f, import.meta.url)).then((r) => r.json()), img = async (f) => { const im = new Image(); im.src = new URL(`../shots/${f}.webp`, import.meta.url); await im.decode(); return im; };
+  const get = (f) => fetch(new URL(f, import.meta.url)).then((r) => r.json()), img = async (f) => { const im = new Image(); im.src = new URL(`../shots/${f}.webp?v=e47280cb`, import.meta.url); await im.decode(); return im; };
   const $ = (s) => hand.querySelector(s), lens = $('.lens'), bar = $('.homebar'), held = new Mac($('#held')); held.root.classList.add('near'); held.gap = 529;
-  const [mesh, doc, front, back] = await Promise.all([get('hand-mesh.json'), get('puppet.json'), img('hand-front'), img('hand-fingers')]);
+  const [mesh, doc, front, back] = await Promise.all([get('hand-mesh.json?v=e47280cb'), get('puppet.json?v=e47280cb'), img('hand-front'), img('hand-fingers')]);
   const paint = painter($('canvas'), [{ mesh: mesh.hand, image: front }, { mesh: mesh.fingers, image: back }]);
   const me = { doc, mesh, held, bends: [] };
   me.refit = () => { me.bends = ['hand', 'fingers'].map((l) => { const own = me.doc.pins.map((q, i) => [q, i]).filter(([q]) => q.l === l); return Object.assign(new Bend(mesh[l], own.map(([q]) => q), me.doc.stiff?.[l], l === 'hand' ? (x, y) => y > 700 || x > 700 : (x) => x > 90), { own: own.map(([, i]) => i) }); }); };
