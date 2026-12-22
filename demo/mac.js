@@ -81,6 +81,11 @@ export class Mac {
     r.classList.toggle('typing', s.front === 'notes');
   }
   maxScroll(page) { return Math.max(0, this.el.page[page].scrollHeight - this.$('.view').clientHeight); }
+  // Show it through a phone's window of w x h pixels, as close as a window `full` pixels tall would be, following the pointer.
+  look(s, w, h, full = h) {
+    const k = full / 860, vw = w / k, vh = h / k, lim = (v, max) => Math.min(max, Math.max(0, v));
+    this.root.style.transform = `scale(${k}) translate(${-lim((s.mc ? 800 : s.x) - vw / 2, 1600 - vw)}px,${-lim(s.y - vh / 2, 900 - vh)}px)`;
+  }
   click() { const c = this.el.cursor; c.classList.remove('hit'); void c.getBoundingClientRect(); c.classList.add('hit'); }
   // What is under the pointer: the topmost element with data-hit, in screen pixels.
   hit(s) {

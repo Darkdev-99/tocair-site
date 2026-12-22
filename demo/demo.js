@@ -9,7 +9,7 @@ const says = $('#says'), chips = [...document.querySelectorAll('[data-play]')], 
 const big = new Mac($('#big')), small = new Mac($('#small'));
 const S = { ...START };
 const touch = matchMedia('(hover: none)').matches;
-const LENS_H = 860, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Layout is read here only, so moving the pointer never makes the browser measure the page.
@@ -21,10 +21,7 @@ function measure() {
 function draw() {
   big.draw(S); small.draw(S);
   big.root.style.transform = `scale(${size.glass / 1600})`;
-  const k = size.full / LENS_H, typing = phone.classList.contains('typing');
-  const vw = size.lw / k, vh = (typing ? size.h * 0.4465 : size.full) / k;
-  const mid = S.mc ? 800 : S.x;
-  small.root.style.transform = `scale(${k}) translate(${-clamp(mid - vw / 2, 0, 1600 - vw)}px,${-clamp(S.y - vh / 2, 0, 900 - vh)}px)`;
+  small.look(S, size.lw, phone.classList.contains('typing') ? size.h * 0.4465 : size.full, size.full);
 }
 const set = (o) => { Object.assign(S, o); draw(); };
 const finger = (el, x, y) => { el.style.transform = `translate(${x * size.w}px,${y * size.h}px)`; };
@@ -272,8 +269,3 @@ new ResizeObserver(measure).observe(stage);
 measure(); setPaused(still);
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; visible = onScreen && !document.hidden; if (visible) loop(); else if (playing) halt(); }, { threshold: 0.25 }).observe(phone);
 document.addEventListener('visibilitychange', () => { visible = onScreen && !document.hidden; if (visible) loop(); else if (playing) halt(); });
-
-/* ---- Gesture clips: each plays once when it comes into view, and again on hover or tap ---- */
-const clips = [...document.querySelectorAll('.tiles video')], replay = (v) => { if (v.paused || v.ended) v.play().catch(() => {}); };
-if (!still) { const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); replay(e.target); } }), { threshold: 0.6 }); clips.forEach((v) => seen.observe(v)); }
-clips.forEach((v) => { v.addEventListener('pointerenter', () => !still && replay(v)); v.addEventListener('click', () => replay(v)); });
