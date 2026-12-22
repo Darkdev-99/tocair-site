@@ -1,56 +1,60 @@
 // The page's scroll scenes. Without this file, or with reduced motion, every section is still there, at rest.
 import { Mac, START } from './mac.js';
-import { thumb } from './thumb.js';
+import { PATHS, thumbAt, films } from './hand.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const part = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }; // how far p is from a to b, eased
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!still) document.documentElement.classList.add('motion');
 
 /* ---- The hand ---- */
-const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li'), held = new Mac($('#held')), lens = $('.lens', hand), bar = $('.homebar', hand);
-const S = { ...START }, T = { x: 0.47, y: 0.69, lift: 1 }, HOME = { space: 0, front: 'safari', min: [], page: 'home', scroll: 0, mc: false, drag: 0, note: '' };
-let bend = null, w = 0, h = 0;
-const paint = () => { held.draw(S); held.look(S, w, h); bend?.(T.x, T.y, T.lift); };
-const set = (o) => { Object.assign(S, o); paint(); };
-new ResizeObserver(() => { w = lens.clientWidth; h = lens.clientHeight; paint(); }).observe(lens);
-thumb($('canvas', hand), 'shots/thumb.webp').then((f) => { bend = f; if (f) paint(); else $('canvas', hand).remove(); });
-
-let run = 0; class Stop extends Error {}
-const check = (id) => { if (id !== run) throw new Stop(); };
-const wait = async (ms) => { const id = run; await new Promise((ok) => setTimeout(ok, ms)); check(id); };
-async function tween(ms, fn) {
-  const id = run, t0 = performance.now();
-  for (let t = 0; t < 1;) { t = clamp((await new Promise(requestAnimationFrame) - t0) / ms); check(id); fn(t * t * (3 - 2 * t)); }
-}
-const move = (x, y, ms, each, lift = T.lift) => { const a = { ...T }; return tween(ms, (t) => { Object.assign(T, { x: mix(a.x, x, t), y: mix(a.y, y, t), lift: mix(a.lift, lift, t) }); each?.(t); paint(); }); };
-const down = () => move(T.x, T.y, 130, null, 0), up = () => { bar.style.transform = ''; return move(T.x, T.y, 160, null, 1); };
-const reach = (x, y) => move(x, y, 420, null, 1);
-const PLAY = [
-  async () => { set({ ...HOME, x: 620, y: 640 }); await reach(0.42, 0.7); await down(); await move(0.56, 0.58, 1000, (t) => Object.assign(S, { x: mix(620, 1060, t), y: mix(640, 330, t) })); await up(); await wait(200); await down(); held.click(); set({ page: 'article' }); await up(); await wait(1700); },
-  async () => { set({ ...HOME, page: 'article', x: 840, y: 500 }); for (let i = 0; i < 3; i++) { await reach(0.93, 0.6); await down(); const s = S.scroll; await move(0.93, 0.44, 650, (t) => { S.scroll = s + 330 * t; }); await up(); } await wait(700); },
-  async () => { set({ ...HOME, x: 860, y: 500 }); await reach(0.49, 0.885); await down(); await move(0.46, 0.75, 360, (t) => { bar.style.transform = `translateY(${-24 * t}px)`; }); set({ min: ['safari'], front: 'notes' }); await up(); await wait(1900); },
-  async () => { set({ ...HOME, x: 760, y: 470 }); await wait(400); for (const [to, a, b] of [[1, 0.5, 0.28], [2, 0.5, 0.28], [1, 0.28, 0.5], [0, 0.28, 0.5]]) { await reach(a, 0.885); await down(); await move(b, 0.885, 420, (t) => { S.drag = (b - a) * 1500 * t; bar.style.transform = `translateX(${(b - a) * 160 * t}px)`; }); set({ space: to, drag: 0 }); await up(); await wait(900); } },
-  async () => { set({ ...HOME, x: 760, y: 470 }); await reach(0.49, 0.885); await down(); await move(0.46, 0.73, 420, (t) => { bar.style.transform = `translateY(${-26 * t}px)`; }); await wait(380); set({ mc: true }); await wait(1000); await up(); await wait(900); set({ mc: false }); await wait(700); },
+// The film is the clock: what the Mac shows is worked out from the film's own time, so thumb and screen cannot drift apart.
+const hand = $('#hand'), hands = $('.hands'), steps = $$('.steps li'), held = new Mac($('#held')), lens = $('.lens', hand), bar = $('.homebar', hand), glass = $('canvas', hand);
+held.root.classList.add('near'); held.gap = 529;
+const HOME = { ...START, x: 640, y: 700, front: 'safari', min: [], page: 'home', scroll: 0, mc: false, drag: 0, note: '' };
+const K = PATHS.map((g) => g.k), W = 541, H = 1177; // the phone's screen in the Mac's pixels
+const swipes = [[0.45, 0.95, 0, 1], [2.2, 2.7, 1, 2], [4, 4.5, 2, 1], [5.6, 6.1, 1, 0]], strokes = [[0.35, 1.05], [1.75, 2.45], [3.15, 3.85]];
+const barUp = (v) => `translateY(${(v - 0.88) * H * 0.4 * lens.clientHeight / 900}px)`;
+const SHOW = [
+  (t, u, v) => { const [a, b] = thumbAt(K[0], clamp(t, 0.5, 1.75)); return { x: 590 + (a - 0.44) * W * 2.2, y: 585 + (b - 0.7) * H * 2.2, page: t > 2.48 && t < 5 ? 'article' : 'home', tap: t > 2.48 && t < 5 }; },
+  (t) => ({ page: 'article', x: 930, y: 420, scroll: strokes.reduce((s, [a, b]) => { const from = thumbAt(K[1], a)[1]; return s + (from - thumbAt(K[1], clamp(t, a, b))[1]) * H * 1.7 + 90 * part(t, b, b + 0.7); }, 0) * (1 - part(t, 4.6, 5.3)) }),
+  (t, u, v) => ({ x: 680, y: 846, min: t > 1.28 && t < 3.9 ? ['safari'] : [], front: t > 1.95 && t < 3.9 ? 'notes' : 'safari', tap: t > 3.9, bar: t > 0.75 && t < 1.28 ? barUp(v) : '' }),
+  (t, u) => { const s = swipes.filter(([a]) => t >= a).at(-1); if (!s) return {}; const on = t < s[1], d = u - thumbAt(K[3], s[0])[0]; return { x: 960, y: 760, space: on ? s[2] : s[3], drag: on ? d * W * 1.7 : 0, bar: on ? `translateX(${d * 160}px)` : '' }; },
+  (t, u, v) => ({ x: 700, y: 520, mc: t > 1.55 && t < 4, tap: t > 4, bar: t > 0.7 && t < 2.35 ? barUp(v) : '' }),
 ];
-let step = -1, inView = false, playing = false;
-async function play() {
-  if (playing || !inView || still) return;
-  playing = true;
-  try { while (true) await PLAY[step](); } catch (e) { if (!(e instanceof Stop)) throw e; }
-  playing = false; bar.style.transform = ''; play();
+let tapped = false;
+function show(i, t) {
+  const [u, v] = thumbAt(K[i], t), { bar: b = '', tap = false, ...s } = SHOW[i](t, u, v), S = { ...HOME, x: 800, y: 470, ...s };
+  held.draw(S); held.look({ ...S, x: 800, y: 450 }, lens.clientWidth, lens.clientHeight); bar.style.transform = b;
+  if (tap && !tapped) held.click(); tapped = tap;
+}
+const reel = PATHS.map((g, i) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, loop: true, preload: 'none', src: `shots/hand-${g.n}.mp4` }); v.dataset.i = i; return v; });
+const film = still ? null : films(glass);
+let step = -1, inView = false, tick = 0, begun = 0;
+function frame() {
+  if (!inView || still) return;
+  const v = reel[step]; tick = requestAnimationFrame(frame);
+  if (film && v.readyState > 1 && !v.paused) { film(v); hand.classList.add('playing'); show(step, v.currentTime); }
+  else if (v.dataset.stuck) show(step, ((performance.now() - begun) / 1000) % PATHS[step].len); // films blocked (Low Power Mode): the Mac still plays, over the resting hand
+}
+function play() {
+  reel.forEach((v, i) => { if (i !== step || !inView) v.pause(); });
+  cancelAnimationFrame(tick); if (still || !inView || step < 0) return;
+  const v = reel[step]; begun = performance.now(); v.play().then(() => { delete v.dataset.stuck; }, (e) => { if (e.name === 'NotAllowedError') { v.dataset.stuck = 1; hand.classList.remove('playing'); } }); frame();
+  const next = reel[step + 1]; if (next) next.preload = 'auto';
 }
 function choose(i) {
   if (i === step) return;
-  step = i; steps.forEach((el, n) => el.classList.toggle('on', n === i)); run++; play();
+  if (step >= 0) reel[i].currentTime = 0;
+  step = i; steps.forEach((el, n) => el.classList.toggle('on', n === i)); if (still) show(i, [0.4, 1.4, 2.6, 1.8, 2.2][i]); play();
 }
 steps.forEach((el, i) => $('button', el).addEventListener('click', () => {
   if (still) return choose(i);
   scrollTo({ top: hands.offsetTop + (hands.offsetHeight - innerHeight) * (i + 0.5) / steps.length, behavior: 'smooth' });
 }));
-new IntersectionObserver(([e]) => { const on = e.isIntersecting && !document.hidden; if (on === inView) return; inView = on; if (on) play(); else run++; }).observe(hand);
-set({ ...HOME, x: 900, y: 480 });
+const seen = () => { const r = hand.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight && !document.hidden; if (on !== inView) { inView = on; play(); } };
+new IntersectionObserver(seen).observe(hand); document.addEventListener('visibilitychange', seen);
+new ResizeObserver(() => show(Math.max(0, step), 0)).observe(lens);
 
 /* ---- The desk ---- */
 const desk = $('.desk'), scene = $('.scene'), arrow = $('.arrow'), pad = $$('.pad .lens img'), edges = $$('.edge', scene), refs = $$('.refs'), says = $$('.says > div');
@@ -75,6 +79,10 @@ function drawDesk(p) {
   $('.second').style.transform = `translateX(${swap * 80}vw)`; $('.pad').style.transform = `translateY(${swap * 90}vh)`;
   $('.extra').style.transform = `translateX(${(1 - swap) * 80}vw)`;
   edges.forEach((e) => { e.style.opacity = press; });
+  // The finger on the iPhone slides the way the pointer goes; past the edge it lifts, comes back and carries on.
+  const slide = over ? part(p, 0.26, 0.38) : part(p, 0.02, 0.15), finger = $('.pad .touch');
+  finger.style.left = `${over ? mix(74, 60, slide) : mix(30, 78, slide)}%`; finger.style.top = `${over ? mix(58, 53, slide) : mix(47, 58, slide)}%`;
+  finger.style.opacity = part(p, 0, 0.02) * (1 - part(p, 0.38, 0.42)); finger.style.transform = `scale(${1 - 0.16 * press})`;
   // The window leaves by the Mac's right edge and comes in by the iPhone's left one. Widths are those of each screen.
   const { a, b, c } = box, ww = a.w * 0.42, left = mix(a.w * 0.3, a.w + (c.w - ww) / 2, drag);
   refs[0].style.transform = `translate(${left}px,${a.h * 0.2}px)`; refs[1].style.transform = `translate(${left - a.w}px,${mix(a.y + a.h * 0.2 - c.y, (c.h - ww * 0.72) / 2, part(drag, 0.4, 1))}px)`;
@@ -84,6 +92,29 @@ function drawDesk(p) {
   pad.forEach((im, i) => { im.style.opacity = +(over === !!i); im.style.width = `${iw}px`; im.style.transform = `translate(${-clamp(x * iw - lw / 2, 0, iw - lw)}px,${-clamp(y * ih - lh / 2, 0, ih - lh)}px)`; });
 }
 
+/* ---- The iPhone Duo, 64 rendered frames turned by the scroll ---- */
+const turn = $('.turn'), sheet = $('canvas', turn).getContext('2d'), states = $$('.states li'), shots = [];
+let shot = -1;
+function drawTurn(p) {
+  const f = Math.round(p < 0.5 ? 31 * clamp((p - 0.06) / 0.34) : 31 + 32 * clamp((p - 0.58) / 0.32));
+  states.forEach((el, i) => el.classList.toggle('on', i === (f < 14 ? 0 : f < 48 ? 1 : 2)));
+  if (!shots.length) return;
+  let n = f; for (let d = 1; d < 64 && !shots[n]?.naturalWidth; d++) n = shots[f - d]?.naturalWidth ? f - d : shots[f + d]?.naturalWidth ? f + d : n; // the nearest one that has arrived
+  if (n === shot || !shots[n].naturalWidth) return;
+  shot = n; sheet.clearRect(0, 0, 1040, 880); sheet.drawImage(shots[n], 0, 0); turn.classList.add('playing');
+}
+if (!still) new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return; o.disconnect();
+  for (let i = 0; i < 64; i++) { const im = shots[i] = new Image(); im.onload = ask; im.src = `shots/duo/${String(i).padStart(2, '0')}.webp`; }
+}, { rootMargin: '150%' }).observe(turn);
+
+/* ---- Sample Macs in the cards, and Face ID ---- */
+const fit = new ResizeObserver((es) => es.forEach(({ target: el }) => el.style.setProperty('--k', el.clientHeight / 900)));
+$$('.live').forEach((el) => fit.observe(el));
+const acts = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 0.5 });
+$$('.face,.pull').forEach((el) => acts.observe(el));
+new ResizeObserver(([e]) => e.target.style.setProperty('--h', `${e.contentRect.height}px`)).observe($('.pull'));
+
 /* ---- Scrolling ---- */
 const pins = $$('.pin'), track = $('.modes .track'), modes = $$('.modes li'), cards = $$('.cards article');
 const through = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
@@ -91,14 +122,14 @@ function scrolled() {
   queued = false;
   if (still) return;
   choose(Math.min(steps.length - 1, Math.floor(through(pins[0]) * steps.length)));
-  pins[1].style.setProperty('--p', part(through(pins[1]), 0.04, 0.7));
+  drawTurn(through(pins[1]));
   drawDesk(through(desk));
   const r = track.getBoundingClientRect(), m = part(innerHeight * 0.86 - r.top, 0, innerHeight * 0.62) * 2;
   track.style.setProperty('--m', m); modes.forEach((el, i) => el.classList.toggle('on', Math.round(m) === i));
   cards.forEach((c, i) => { const n = cards[i + 1]; if (n) c.style.setProperty('--c', clamp(1 - (n.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight)); });
 }
 let queued = false;
-const ask = () => { if (!queued) { queued = true; requestAnimationFrame(scrolled); } };
+function ask() { if (!queued) { queued = true; requestAnimationFrame(scrolled); } }
 addEventListener('scroll', ask, { passive: true });
 new ResizeObserver(() => { measure(); if (still) drawDesk(1); else ask(); }).observe(scene);
 measure();

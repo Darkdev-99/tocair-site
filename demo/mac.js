@@ -63,14 +63,15 @@ export class Mac {
   draw(s) {
     const r = this.root, e = this.el;
     e.cursor.style.transform = `translate(${s.x}px,${s.y}px)`;
-    e.spaces.style.transform = `translateX(${-s.space * 1640 + s.drag}px)`;
+    e.spaces.style.transform = `translateX(${-s.space * (this.gap || 1640) + s.drag}px)`;
     r.classList.toggle('dragging', s.drag !== 0);
     r.classList.toggle('mc', s.mc);
     r.classList.toggle('full-space', s.space > 0);
     r.dataset.space = s.space;
     for (const w of ['safari', 'notes']) {
       const el = this.$(`.win.${w}`);
-      el.classList.toggle('min', s.min.includes(w));
+      const min = s.min.includes(w); if (el.classList.contains('min') && !min) { el.classList.add('back'); setTimeout(() => el.classList.remove('back'), 500); }
+      el.classList.toggle('min', min); if (min) el.classList.remove('back');
       el.classList.toggle('front', s.front === w);
     }
     const app = NAMES[s.space] || { safari: 'Safari', notes: 'Notes' }[s.front] || 'Finder';

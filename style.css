@@ -82,23 +82,28 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .steps span{display:block;color:var(--soft);transition:opacity .3s}
 .motion .steps span{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s cubic-bezier(.22,.9,.24,1),opacity .3s}
 .steps .on b{color:var(--ink)}.motion .steps .on span{max-height:3.2em;opacity:1}
-.hand{--hs:min(calc(100svh - 92px),56vw,880px);--pw:calc(var(--hs)*.4);position:relative;width:var(--hs);height:var(--hs)}
-.hand .screen{position:absolute;left:12.2%;top:5.4%;width:39.6%;height:83.1%;border-radius:calc(var(--hs)*.05)}
+.hand{--hs:min(calc(100svh - 92px),56vw,880px);--pw:calc(var(--hs)*.37);position:relative;width:var(--hs);height:var(--hs)}
+.hand .body{position:absolute;inset:0;width:100%;height:100%}
+.hand .screen{position:absolute;left:14.8%;top:4.22%;width:37.06%;height:80.44%;border-radius:calc(var(--hs)*.049);overflow:hidden;background:#000}
 .hand .screen>img{position:absolute;inset:0;width:100%;height:100%}
 .hand .photo,.hand canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hand canvas{filter:drop-shadow(-5px 9px 9px rgba(0,0,0,.3));clip-path:inset(0)}
-.hand .homebar{transition:transform .2s}
+.hand.playing .photo{visibility:hidden}
 
 /* Who it's for: cards that slide over one another */
 .who{padding-block:120px 60px}.who h2{max-width:13em}
 .cards{margin-top:56px}.cards article{--c:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:center;height:min(640px,calc(100svh - 110px));min-height:480px;border-radius:40px;padding:0 0 0 64px;overflow:hidden;margin-bottom:28px}
 .motion .cards article{position:sticky;top:88px;transform:scale(calc(1 - var(--c)*.05));transform-origin:50% 0}
 .cards h3{font-size:17px;letter-spacing:0}.cards .big{font:700 clamp(28px,3vw,42px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.028em;color:inherit;margin:14px 0 16px;text-wrap:balance}.cards p{font-size:19px;color:inherit;opacity:1}
-.cards article>.device{width:320px;justify-self:center;align-self:start;margin-top:56px}
+.cards .device{position:relative}.cards article>.device{width:320px;justify-self:center;align-self:start;margin-top:56px}
 .creative{background:#1b1d22;color:#fff}.creative p:last-child,.agent p:last-child{color:#b9c0cb}
 .creative>.device.fold{width:112%;align-self:center;margin:0;justify-self:start}
 .founder{background:#dce8fb;color:var(--ink)}.founder p:last-child{color:#48505c}
 .agent{background:#233a3a;color:#fff}
+
+/* A sample Mac playing inside a phone. The frame is 1600 x 900; --k scales it, set from the box's height. */
+.live{position:relative;overflow:hidden;background:#111}.lens.live{position:absolute;left:4.9%;top:14.6%;width:90.2%;height:74%;border-radius:9%/5%}.live.wide{aspect-ratio:1700/1196;border-radius:5.2%/7.4%}
+.live iframe{position:absolute;left:50%;top:0;width:1600px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k,.5)) translateX(-50%);pointer-events:none}
+.live.wide iframe{transform:scale(var(--k,.5)) translateX(-49%)}
 
 /* Ways to connect */
 .modes{padding-block:90px 130px}.modes h2{max-width:15em}.modes h2+p{font-size:20px;margin-top:18px;max-width:34em}
@@ -111,11 +116,10 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 /* The iPhone Duo as a laptop */
 .laptop{background:var(--night);color:#fff}.laptop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
 .laptop p{color:#aab2be;font-size:20px;margin-top:20px;max-width:24em}
-.lap{--p:1;--lw:min(100%,55svh,600px);width:var(--lw);margin:auto;perspective:2000px;perspective-origin:50% -20%;translate:0 calc(var(--p)*44px)}.pin .lap{--p:inherit}
-.motion .laptop{--p:0}.laptop{--p:1}
-.lap i{display:block;aspect-ratio:1300/924;background:url(shots/laptop.webp) 0 0/100% auto #000;border:10px solid #050506;box-shadow:0 0 0 1.5px #6b6f77;background-origin:content-box;background-clip:border-box;will-change:transform}
-.lap i:first-child{border-bottom-width:0;border-radius:34px 34px 0 0;transform-origin:50% 100%;transform:rotateX(calc(var(--p)*10deg))}
-.lap i+i{border-top-width:0;border-radius:0 0 34px 34px;background-position:0 100%;transform-origin:50% 0;transform:rotateX(calc(var(--p)*64deg))}
+.laptop .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0}
+.turn{position:relative;width:min(100%,calc((100svh - 60px)*1.18));aspect-ratio:1040/880;margin:auto;scale:1.12}.turn canvas,.turn img{position:absolute;inset:0;width:100%;height:100%}.turn.playing img{visibility:hidden}
+.states{list-style:none;margin:32px 0 0;padding:0;max-width:22em}.states li{padding:10px 0;color:#aab2be;transition:opacity .35s}.states b{display:block;font-size:23px;letter-spacing:-.015em;color:#fff}.motion .states li:not(.on){opacity:.42}
+.motion .laptop.pin{height:420svh}
 
 /* The desk */
 .desk{background:linear-gradient(#eef2f7,#dfe6ef)}.desk .wrap{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:20px 0}
@@ -129,7 +133,7 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .imac::after{top:calc(100% + 1.9vw)}
 .second{left:60%;top:9%;width:38%}
 .extra{position:absolute!important;left:61%;top:30%;width:37%;padding:.6%}.extra .glass{aspect-ratio:1700/1196;border-radius:5.2%/7.4%}
-.pad{position:absolute;left:50.5%;top:38%;width:15.5%;height:auto;padding:.37%}.pad>img{border-radius:14%/6.4%}
+.pad{position:absolute;left:50.5%;top:30%;width:15%;aspect-ratio:402/860;padding:.37%}.pad>img{height:100%;border-radius:14%/6.4%}
 .pad .lens{border-radius:calc(9%)/calc(5%);left:5.2%;top:15.2%;width:89.6%;height:73.4%}.pad .lens img{position:absolute;left:0;top:0;height:104.7%;max-width:none}
 .edge{position:absolute;right:0;top:0;bottom:0;width:7%;background:linear-gradient(270deg,rgba(0,122,255,.95),transparent);opacity:0}.pad .edge{width:26%}
 .arrow{position:absolute;left:0;top:0;width:2.1%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
@@ -137,9 +141,13 @@ form .check{display:flex;gap:10px;align-items:center;font-weight:400;line-height
 .refs b{display:flex;gap:4%;align-items:center;font-size:clamp(8px,1vw,13px);line-height:1;padding:3.4% 4%}.refs s{width:3%;aspect-ratio:1;border-radius:50%;background:#ff5f57;margin-right:-2%}.refs s+s{background:#febc2e}.refs s+s+s{background:#28c840;margin-right:2%}
 .refs span{display:grid;grid-template-columns:1fr 1fr;gap:3px}.refs img{aspect-ratio:16/9.6}
 
+/* Where a finger touches a drawn screen */
+.touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 2px 12px rgba(0,0,0,.45);opacity:0}
+.pad .touch{width:26%;height:auto;aspect-ratio:1;margin:-13% 0 0 -13%;z-index:2}
+
 /* Quick looks */
 .trio{padding-block:120px}.trio>div{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
-.trio .hang{height:460px;margin:0 0 24px;padding:56px 0 0;align-items:flex-start;background:var(--panel);border-radius:36px}.trio .hang .device{width:min(272px,74%)}
+.trio .hang{margin:0 0 24px;padding:44px 0;align-items:center;background:var(--panel);border-radius:36px}.trio .hang .device{width:min(264px,76%)}
 .trio p{margin-top:6px}.trio .fine{margin-top:36px}
 
 /* The app */
@@ -194,10 +202,10 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
   .full .monitor{width:var(--mw)}.full .phone{margin-top:-6px;flex:none}
   .pin .hold{padding-block:72px}
   .who{padding-block:80px 30px}.cards{margin-top:34px}.cards article{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:34px 28px 0;border-radius:30px;height:min(660px,calc(100svh - 96px));min-height:540px;margin-bottom:16px;align-items:start}.motion .cards article{top:80px}.cards p{font-size:17px}
-  .cards article>.device{width:min(250px,72%);margin:0 auto}.creative>.device.fold{width:150%;align-self:center}
+  .cards .device{position:relative}.cards article>.device{width:min(250px,72%);margin:0 auto}.creative>.device.fold{width:150%;align-self:center}
   .modes{padding-block:60px 90px}.track{margin-top:36px}.modes li{padding:0 8px}.modes li b{font-size:20px}.modes li span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
   .scene{width:205%;margin:0;aspect-ratio:1240/600;flex:none}.says p{font-size:17px}.desk .wrap{gap:18px}.motion .desk .wrap{justify-content:flex-start;padding-top:34px}.motion .scene{margin-top:22px}
-  .trio{padding-block:80px}.trio>div{grid-template-columns:1fr;gap:44px;margin-top:34px}.trio .hang{height:400px}
+  .trio{padding-block:80px}.trio>div{grid-template-columns:1fr;gap:44px;margin-top:34px}
   .connect{padding-block:80px}.connect ol{grid-template-columns:1fr;gap:32px;margin-top:36px}.private{grid-template-columns:1fr;gap:12px;padding:28px 26px;margin-top:48px}
   .questions{grid-template-columns:1fr;gap:28px;padding-block:80px}.last{padding-block:80px}
 }
@@ -206,12 +214,32 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
   .hands .wrap{grid-template-columns:minmax(0,1fr);gap:0;height:100%;align-content:end;justify-items:center}.hands .words{width:100%;align-self:start}.hands .hold{padding-bottom:0}
   .steps{margin:18px 0 10px;max-width:none}.motion .steps{display:grid}.motion .steps li{grid-area:1/1;opacity:0;transition:opacity .3s;pointer-events:none}.motion .steps .on{opacity:1}.motion .steps button{min-height:106px}
   .hand{--hs:min(calc(100svh - 330px),118vw,860px);translate:7% 0}
-  .laptop .wrap{grid-template-columns:1fr;gap:44px;align-content:center}.lap{--lw:min(84vw,40svh)}
+  .laptop .wrap{grid-template-columns:minmax(0,1fr);gap:20px;align-content:center}.motion .states{display:grid;margin-top:16px}.motion .states li{grid-area:1/1;min-height:92px}.motion .states li:not(.on){opacity:0}.turn{width:min(100%,calc((100svh - 300px)*1.18))}
 }
 @media (max-width:760px) and (max-height:700px){
-  .laptop .wrap{gap:20px}.lap{--lw:min(84vw,34svh)}.laptop p{font-size:17px;margin-top:12px}
+  .laptop .wrap{gap:0}
   .motion .desk .wrap{padding-top:14px}.says h3{font-size:20px}.says p{font-size:16px}.scene{width:165%}
 }
 @media (hover:hover) and (min-width:761px){.hint{display:block;font-size:15px;margin-top:10px}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.scene{width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mac,.mac *,.phone *{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* Face ID: a finger taps Unlock, the phone looks, ticks, and the Mac opens */
+.face{position:relative}.face .after{position:absolute;inset:0;padding:2.4%;border-radius:17%/8%;opacity:0}
+.face .id{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:26%;background:rgba(12,13,16,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;display:grid;place-items:center;opacity:0}.face svg{width:56%;overflow:visible}
+.face .ring,.face .tick{stroke:#34d158;stroke-dasharray:202;stroke-dashoffset:202}.face .tick{stroke-dasharray:44;stroke-dashoffset:44}
+.face .touch{left:50%;top:81.6%}
+.motion .face.on :is(.after,.id,.look,.ring,.tick,.touch){animation:7s linear infinite both}
+.motion .face.on .touch{animation-name:f-touch}.motion .face.on .id{animation-name:f-id}.motion .face.on .look{animation-name:f-look;transform-origin:40px 40px}.motion .face.on .ring{animation-name:f-ring}.motion .face.on .tick{animation-name:f-tick}.motion .face.on .after{animation-name:f-after}
+@keyframes f-touch{0%,10%{opacity:0;transform:scale(1.5)}14%,17%{opacity:1;transform:scale(1)}18.5%{opacity:1;transform:scale(.82)}23%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes f-id{0%,20%{opacity:0;transform:scale(1.18)}24%,50%{opacity:1;transform:none}54%,100%{opacity:0;transform:scale(.94)}}
+@keyframes f-look{0%,24%{transform:none;opacity:1}27%{transform:perspective(200px) rotateY(34deg)}31%{transform:perspective(200px) rotateX(-30deg)}35%{transform:perspective(200px) rotateY(-34deg)}38%{transform:none;opacity:1}40%,100%{opacity:0;transform:scale(.7)}}
+@keyframes f-ring{0%,38%{stroke-dashoffset:202}45%,100%{stroke-dashoffset:0}}
+@keyframes f-tick{0%,42%{stroke-dashoffset:44}47%,100%{stroke-dashoffset:0}}
+@keyframes f-after{0%,50%{opacity:0}55%,93%{opacity:1}98%,100%{opacity:0}}
+
+/* Files: the panel is pulled up by its handle */
+.pull{position:relative}.pull>div{position:relative;overflow:hidden;border-radius:14%/6.4%}.pull .up{position:absolute;inset:0;border-radius:0;clip-path:inset(7.1% 0 0)}.pull .touch{left:50%;top:49%}
+.motion .pull :is(.up,.touch){animation:8s linear infinite both paused}.motion .pull.on :is(.up,.touch){animation-play-state:running}.motion .pull .up{animation-name:p-up}.motion .pull .touch{animation-name:p-touch}
+@keyframes p-up{0%,13.9%{opacity:0;transform:translateY(40.4%) scale(.965)}14%{opacity:1;transform:translateY(40.4%) scale(.965);animation-timing-function:cubic-bezier(.3,.1,.2,1)}27%,90%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.3,1)}96%{opacity:1;transform:translateY(40.4%) scale(.965)}97%,100%{opacity:0;transform:translateY(40.4%) scale(.965)}}
+@keyframes p-touch{0%,7%{opacity:0;transform:scale(1.5)}11%{opacity:1;transform:none}14%{opacity:1;transform:scale(.86);animation-timing-function:cubic-bezier(.3,.1,.2,1)}26%{opacity:1;transform:translateY(calc(var(--h)*-.396)) scale(.86)}30%,100%{opacity:0;transform:translateY(calc(var(--h)*-.396)) scale(1.3)}}
