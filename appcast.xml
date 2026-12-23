@@ -3,12 +3,12 @@
 <channel>
 <title>Tocair for Mac</title>
 <item>
-<title>0.2.0 (8)</title>
-<pubDate>Tue, 22 Dec 2026 17:31:52 +0000</pubDate>
-<sparkle:version>8</sparkle:version>
+<title>0.2.0 (9)</title>
+<pubDate>Wed, 23 Dec 2026 00:59:11 +0000</pubDate>
+<sparkle:version>9</sparkle:version>
 <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
 <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-<enclosure url="https://github.com/Darkdev-99/tocair-site/releases/download/mac-0.2.0-8/Tocair-Mac.dmg" type="application/octet-stream" sparkle:edSignature="jrGQQKgYm88L77SK++R7eoUp+gC6H/ScqNf4wvTFbPKvKAg1OF+XQJMRYUkTyZuPValAEndO0QLYKM3ALFbxBw==" length="21403465" />
+<enclosure url="https://github.com/Darkdev-99/tocair-site/releases/download/mac-0.2.0-9/Tocair-Mac.dmg" type="application/octet-stream" sparkle:edSignature="EZhwJSZRHD+0NbCVCZaPbiRn4D1+p9r19Asjsub3jOZc0XoDN7qDZH5lUkTtjOahtji5C2yZOjlUgybW5hzhBQ==" length="21471765" />
 </item>
 </channel>
 </rss>
