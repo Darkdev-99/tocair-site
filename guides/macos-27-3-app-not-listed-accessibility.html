@@ -10,11 +10,11 @@
 <meta property="og:description" content="macOS 27.3 moved the permission that lets an app control your Mac. Find the new page, add the app, and pick the right option.">
 <meta property="og:image" content="https://tocair.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.png?v=6d67b68f">
-<link rel="stylesheet" href="/style.css?v=6d67b68f">
+<link rel="icon" href="/icon.png?v=42ac7a44">
+<link rel="stylesheet" href="/style.css?v=42ac7a44">
 </head>
 <body data-from="guides/macos-27-3-app-not-listed-accessibility">
-<header class="bar"><div class="wrap"><a class="brand" href="/"><img src="/icon.png?v=6d67b68f" alt="" width="34" height="34">Tocair</a><nav><a href="/#app">Gestures</a><a href="/#connect">Setup</a><a href="/guides/">Guides</a><a href="/#questions">Questions</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="/"><img src="/icon.png?v=42ac7a44" alt="" width="34" height="34">Tocair</a><nav><a href="/#app">Gestures</a><a href="/#connect">Setup</a><a href="/guides/">Guides</a><a href="/#questions">Questions</a></nav></div></header>
 <main class="wrap page">
 <h1>An app needs to control your Mac, but it isn't in the list</h1>
 <p class="lead">On macOS 27.3 that permission moved. Open System Settings › Privacy &amp; Security › System &amp; App Protection Override, click + and add the app yourself.</p>
@@ -30,6 +30,8 @@
 <p>macOS 27.3 still has a page called Accessibility. It's only for assistive apps, such as screen readers and voice control, so other apps never appear there. If an app tells you to "turn on the switch", its instructions are older than 27.3.</p>
 
 <h2>Allow the app</h2>
+<p>On your Mac, this button opens the right page, whatever it's called on your version. Your browser asks first.</p>
+<p><a class="button" href="x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility">Open System Settings</a></p>
 <ol>
 <li>Open System Settings, click Privacy &amp; Security, and scroll down to System &amp; App Protection Override.</li>
 <li>Click + below the list. An app that has just asked is under Recently Requested. If it isn't there, choose it from your Applications folder.</li>
@@ -47,10 +49,11 @@
 <p>Select the app in the list, click −, and add it again. Apps you allowed before updating to 27.3 keep their access, so there's nothing to do for those.</p>
 
 <h2>For developers</h2>
+<p>Feel free to link to this page from your app or its help.</p>
 <ul>
 <li>On 27.3, asking with <code>kAXTrustedCheckOptionPrompt</code> shows no dialog. It only puts your app under Recently Requested.</li>
 <li><code>AXIsProcessTrusted()</code> is also true when someone allowed just one app. To check for the whole Mac, call <code>AXIsProcessTrustedWithOptions</code> with <code>kAXTrustedCheckOptionTargetBundleIdentifier</code> set to <code>kAXTrustedCheckTargetAllApplications</code>.</li>
-<li>The <code>Privacy_Accessibility</code> settings link still opens the right page.</li>
+<li>The settings link hasn't changed: <code>x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility</code>.</li>
 </ul>
 <p>More from Apple: <a href="https://support.apple.com/en-us/149699">If an app asks for Full Disk Access or System &amp; App Protection Override</a> and the <a href="https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes">macOS 27.3 release notes</a>.</p>
 <section class="box">
@@ -67,6 +70,6 @@
 
 </main>
 <footer><div class="wrap"><p><a href="/">Home</a><a href="/mac">Tocair for Mac</a><a href="/guides/">Guides</a><a href="/press">Press</a><a href="/support">Help</a><a href="/privacy">Privacy</a><a href="mailto:hello@tocair.app">hello@tocair.app</a></p></div></footer>
-<script src="/waitlist.js?v=6d67b68f"></script>
+<script src="/waitlist.js?v=42ac7a44"></script>
 </body>
 </html>
