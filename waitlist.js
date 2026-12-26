@@ -28,7 +28,7 @@ function reward(tester, again) {
   if (!pass) {
     pass = document.createElement("dialog"); pass.className = "reward"; pass.setAttribute("aria-labelledby", "reward");
     pass.innerHTML = `<button class="close" aria-label="Close">×</button>
-      <div class="ticket" aria-hidden="true"><img src="/icon.png?v=f66be8fc" alt="" width="56" height="56"><b>Tocair</b><span class="kind"></span><i></i><small>Launch day</small><strong>2 February 2027</strong></div>
+      <div class="ticket" aria-hidden="true"><img src="/icon.png?v=6d67b68f" alt="" width="56" height="56"><b>Tocair</b><span class="kind"></span><i></i><small>Launch day</small><strong>2 February 2027</strong></div>
       <h2 id="reward"></h2><p class="more"></p>
       <div class="do"><a class="button" href="/launch.ics">Add to calendar</a><button class="button plain">Tell a friend</button></div><p class="copied" role="status"></p>`;
     document.body.append(pass);

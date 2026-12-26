@@ -275,3 +275,10 @@ main.page{padding-block:88px 140px;max-width:760px}main.page p{margin-top:20px}m
 .motion .pull :is(.up,.touch){animation:8s linear infinite both paused}.motion .pull.on :is(.up,.touch){animation-play-state:running}.motion .pull .up{animation-name:p-up}.motion .pull .touch{animation-name:p-touch}
 @keyframes p-up{0%,13.9%{opacity:0;transform:translateY(40.4%) scale(.965)}14%{opacity:1;transform:translateY(40.4%) scale(.965);animation-timing-function:cubic-bezier(.3,.1,.2,1)}27%,90%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.3,1)}96%{opacity:1;transform:translateY(40.4%) scale(.965)}97%,100%{opacity:0;transform:translateY(40.4%) scale(.965)}}
 @keyframes p-touch{0%,7%{opacity:0;transform:scale(1.5)}11%{opacity:1;transform:none}14%{opacity:1;transform:scale(.86);animation-timing-function:cubic-bezier(.3,.1,.2,1)}26%{opacity:1;transform:translateY(calc(var(--h)*-.396)) scale(.86)}30%,100%{opacity:0;transform:translateY(calc(var(--h)*-.396)) scale(1.3)}}
+.page h1+.lead{color:var(--soft)}main.page ul{margin:14px 0 0;padding-left:22px}.page li,.page td{color:var(--soft)}.page strong{color:var(--ink)}
+.page table{width:100%;margin-top:20px;border-collapse:collapse;font-size:16px;line-height:1.45}.page th,.page td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.page th{font-weight:600}
+.page code{font:.86em ui-monospace,Menlo,monospace;color:var(--ink);background:var(--panel);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.page video{display:block;width:100%;aspect-ratio:16/9;margin-top:20px;border-radius:20px;background:var(--night)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.shots.wide{grid-template-columns:repeat(2,1fr);margin-top:16px}.shots img{display:block;width:100%;border-radius:16px}
+main.page .guides{list-style:none;padding:0;margin-top:36px}main.page .guides li{margin-top:26px}.guides a{font-size:20px;font-weight:600;color:var(--ink)}
+@media (max-width:760px){.shots{gap:10px}.shots img{border-radius:12px}.page th,.page td{padding-right:12px}}
